@@ -54,7 +54,7 @@
         "scssphp/scssphp": "^2.1.0",
         "tedivm/jshrink": "^1.8",
         "tubalmartin/cssmin": "^4.1",
-        "wikimedia/less.php": "^5.5.1"
+        "wikimedia/less.php": "^5.5.2"
     },
     "autoload": {
         "psr-4": {
