@@ -1,16 +1,16 @@
 <?php
+
 namespace AssetsBundleTest\Service;
 
 class ServiceOptionsTest extends \PHPUnit\Framework\TestCase
 {
-
     /**
      * @var \AssetsBundle\Service\ServiceOptions
      */
     protected $serviceOptions;
-    
+
     protected $requestTimeFloat;
-    
+
     /**
      * @see PHPUnit\Framework\TestCase::setUp()
      */
@@ -169,7 +169,7 @@ class ServiceOptionsTest extends \PHPUnit\Framework\TestCase
         $oActionNameProp->setValue($this->serviceOptions, null);
         $this->serviceOptions->getActionName();
     }
-    
+
     public function tearDown(): void
     {
         $_SERVER['REQUEST_TIME_FLOAT'] = $this->requestTimeFloat;

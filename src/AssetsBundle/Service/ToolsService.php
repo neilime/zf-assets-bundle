@@ -4,7 +4,6 @@ namespace AssetsBundle\Service;
 
 class ToolsService
 {
-
     /**
      * @var \Symfony\Component\Console\Output\OutputInterface
      */
@@ -23,7 +22,7 @@ class ToolsService
     /**
      * @return \AssetsBundle\Service\ToolsService
      */
-    public function renderAllAssets() : \AssetsBundle\Service\ToolsService
+    public function renderAllAssets(): \AssetsBundle\Service\ToolsService
     {
 
         // Initialize AssetsBundle service
@@ -34,7 +33,11 @@ class ToolsService
         $oConsole = $this->getConsole();
         $oConsole->writeln('');
         $oConsole->writeln('======================================================================');
-        $oConsole->writeln('Render all assets for ' . ($oAssetsBundleService->getOptions()->isProduction() ? 'production' : 'development'));
+        $oConsole->writeln(
+            'Render all assets for ' . (
+                $oAssetsBundleService->getOptions()->isProduction() ? 'production' : 'development'
+            )
+        );
         $oConsole->writeln('======================================================================');
         $oConsole->writeln('');
 
@@ -46,7 +49,7 @@ class ToolsService
         $oConsole->writeln('-------------------------');
         $oConsole->writeln('');
         $aUnwantedKeys = array_fill_keys(\AssetsBundle\AssetFile\AssetFile::ALL_ASSET_TYPES, true);
-        
+
         // Retrieve MvcEvent
         $oMvcEvent = $this->getMvcEvent();
 
@@ -76,7 +79,12 @@ class ToolsService
                 $oAssetsBundleService->renderAssets($oMvcEvent);
             }
 
-            foreach (array_diff_key($aAssetsConfiguration[$sModuleName], $aUnwantedKeys) as $sControllerName => $aControllerConfig) {
+            foreach (
+                array_diff_key(
+                    $aAssetsConfiguration[$sModuleName],
+                    $aUnwantedKeys
+                ) as $sControllerName => $aControllerConfig
+            ) {
                 // Render controller assets
                 $oOptions->setControllerName($sControllerName);
 
@@ -92,7 +100,12 @@ class ToolsService
                     $oAssetsBundleService->renderAssets($oMvcEvent);
                 }
 
-                foreach (array_diff_key($aAssetsConfiguration[$sModuleName][$sControllerName], $aUnwantedKeys) as $sActionName => $aActionConfig) {
+                foreach (
+                    array_diff_key(
+                        $aAssetsConfiguration[$sModuleName][$sControllerName],
+                        $aUnwantedKeys
+                    ) as $sActionName => $aActionConfig
+                ) {
                     // Render assets for action
                     if (array_intersect_key($aActionConfig, $aUnwantedKeys)) {
                         $oConsole->write(' * ');
@@ -129,7 +142,7 @@ class ToolsService
      * @param bool $bDisplayConsoleMessage
      * @return \AssetsBundle\Service\ToolsService
      */
-    public function emptyCache(bool $bDisplayConsoleMessage = true) : \AssetsBundle\Service\ToolsService
+    public function emptyCache(bool $bDisplayConsoleMessage = true): \AssetsBundle\Service\ToolsService
     {
         if ($bDisplayConsoleMessage) {
             $oConsole = $this->getConsole();
@@ -146,7 +159,9 @@ class ToolsService
         // List directories to be emptied
         $aDirectories = array(
             'Cache' => $oAssetsBundleService->getOptions()->getCachePath(),
-            'Config cache' => dirname($oAssetsBundleService->getAssetFilesManager()->getAssetFilesConfiguration()->getConfigurationFilePath()),
+            'Config cache' => dirname(
+                $oAssetsBundleService->getAssetFilesManager()->getAssetFilesConfiguration()->getConfigurationFilePath()
+            ),
             'Tmp' => $oAssetsBundleService->getOptions()->getTmpDirPath(),
         );
 
@@ -155,7 +170,8 @@ class ToolsService
         $aRegisteredAssetFileFilters = $oAssetFileFiltersManager->getRegisteredAssetFileFilters();
         foreach ($aRegisteredAssetFileFilters as $sFilter) {
             $oFilter = $oAssetFileFiltersManager->get($sFilter);
-            $aDirectories[$oFilter->getAssetFileFilterName() . ' filter cache'] = $oFilter->getAssetFileFilterProcessedDirPath();
+            $aDirectories[$oFilter->getAssetFileFilterName() . ' filter cache'] = $oFilter
+                ->getAssetFileFilterProcessedDirPath();
         }
 
         // Empty directories except .gitignore
@@ -163,10 +179,12 @@ class ToolsService
             if (!is_dir($sDirectoryPath)) {
                 continue;
             }
-            foreach (new \RecursiveIteratorIterator(
-                new \RecursiveDirectoryIterator($sDirectoryPath, \RecursiveDirectoryIterator::SKIP_DOTS),
-                \RecursiveIteratorIterator::CHILD_FIRST
-            ) as $oFileinfo) {
+            foreach (
+                new \RecursiveIteratorIterator(
+                    new \RecursiveDirectoryIterator($sDirectoryPath, \RecursiveDirectoryIterator::SKIP_DOTS),
+                    \RecursiveIteratorIterator::CHILD_FIRST
+                ) as $oFileinfo
+            ) {
                 if ($oFileinfo->isDir()) {
                     rmdir($oFileinfo->getRealPath());
                 } elseif ($oFileinfo->getBasename() !== '.gitignore') {
@@ -174,10 +192,10 @@ class ToolsService
                 }
             }
             if ($bDisplayConsoleMessage) {
-                $oConsole->writeln(' * "'.$sName.'" directory is empty');
+                $oConsole->writeln(' * "' . $sName . '" directory is empty');
             }
         }
-        
+
 
         return $this;
     }
@@ -186,7 +204,7 @@ class ToolsService
      * @return \Symfony\Component\Console\Output\OutputInterface
      * @throws \LogicException
      */
-    public function getConsole() : \Symfony\Component\Console\Output\OutputInterface
+    public function getConsole(): \Symfony\Component\Console\Output\OutputInterface
     {
         if ($this->console instanceof \Symfony\Component\Console\Output\OutputInterface) {
             return $this->console;
@@ -198,8 +216,9 @@ class ToolsService
      * @param \Symfony\Component\Console\Output\OutputInterface $oConsole
      * @return \AssetsBundle\Service\ToolsService
      */
-    public function setConsole(\Symfony\Component\Console\Output\OutputInterface $oConsole) : \AssetsBundle\Service\ToolsService
-    {
+    public function setConsole(
+        \Symfony\Component\Console\Output\OutputInterface $oConsole
+    ): \AssetsBundle\Service\ToolsService {
         $this->console = $oConsole;
         return $this;
     }
@@ -208,7 +227,7 @@ class ToolsService
      * @return \Laminas\Mvc\MvcEvent
      * @throws \LogicException
      */
-    public function getMvcEvent() : \Laminas\Mvc\MvcEvent
+    public function getMvcEvent(): \Laminas\Mvc\MvcEvent
     {
         if ($this->mvcEvent instanceof \Laminas\Mvc\MvcEvent) {
             return $this->mvcEvent;
@@ -220,7 +239,7 @@ class ToolsService
      * @param \Laminas\Mvc\MvcEvent $oMvcEvent
      * @return \AssetsBundle\Service\ToolsService
      */
-    public function setMvcEvent(\Laminas\Mvc\MvcEvent $oMvcEvent) : \AssetsBundle\Service\ToolsService
+    public function setMvcEvent(\Laminas\Mvc\MvcEvent $oMvcEvent): \AssetsBundle\Service\ToolsService
     {
         $this->mvcEvent = $oMvcEvent;
         return $this;
@@ -230,7 +249,7 @@ class ToolsService
      * @return \AssetsBundle\Service\Service
      * @throws \LogicException
      */
-    public function getAssetsBundleService() : \AssetsBundle\Service\Service
+    public function getAssetsBundleService(): \AssetsBundle\Service\Service
     {
         if ($this->assetsBundleService instanceof \AssetsBundle\Service\Service) {
             return $this->assetsBundleService;
@@ -242,8 +261,9 @@ class ToolsService
      * @param \AssetsBundle\Service\Service $oAssetsBundleService
      * @return \AssetsBundle\Service\ToolsService
      */
-    public function setAssetsBundleService(\AssetsBundle\Service\Service $oAssetsBundleService) : \AssetsBundle\Service\ToolsService
-    {
+    public function setAssetsBundleService(
+        \AssetsBundle\Service\Service $oAssetsBundleService
+    ): \AssetsBundle\Service\ToolsService {
         $this->assetsBundleService = $oAssetsBundleService;
         return $this;
     }

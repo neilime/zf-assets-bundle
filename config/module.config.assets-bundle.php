@@ -5,12 +5,14 @@ return array(
     'production' => true, // Application environment (Development => false)
     'lastModifiedTime' => null, // Arbitrary last modified time in production
     'cachePath' => '@zfRootPath/public/cache', // Cache directory absolute path
-    'assetsPath' => '@zfRootPath/public', // Assets directory absolute path (allows you to define relative path for assets config)
+    // Assets directory absolute path (allows you to define relative path for assets config)
+    'assetsPath' => '@zfRootPath/public',
     'tmpDirPath' => sys_get_temp_dir(), // Temp directory absolute path
     'processedDirPath' => '@zfRootPath/data/AssetsBundle/processed', // Processed files directory absolute path
     'baseUrl' => null, // Base URL of the application
     'cacheUrl' => '@zfBaseUrl/cache/', // Cache directory base url
-    'mediaExt' => array('jpeg', 'jpg', 'png', 'gif', 'cur', 'ttf', 'eot', 'svg', 'woff', 'otf', 'woff2',), // Put here all media extensions to be cached
+    // Put here all media extensions to be cached
+    'mediaExt' => array('jpeg', 'jpg', 'png', 'gif', 'cur', 'ttf', 'eot', 'svg', 'woff', 'otf', 'woff2',),
     'recursiveSearch' => false, // Allows search for matching assets in required folder and its subfolders
     'filesPermissions' => 0664, // Permissions for created files
     'directoriesPermissions' => 0775, // Permissions for created directories

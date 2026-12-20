@@ -4,7 +4,6 @@ namespace AssetsBundle\Service;
 
 class Service implements \Laminas\EventManager\ListenerAggregateInterface
 {
-
     /**
      * @var \AssetsBundle\Service\ServiceOptions
      */
@@ -42,10 +41,16 @@ class Service implements \Laminas\EventManager\ListenerAggregateInterface
      * @param \Laminas\EventManager\EventManagerInterface $oEventManager
      * @return \AssetsBundle\Service\Service
      */
-    public function attach(\Laminas\EventManager\EventManagerInterface $oEventManager, $iPriority = 1) : \AssetsBundle\Service\Service
-    {
+    public function attach(
+        \Laminas\EventManager\EventManagerInterface $oEventManager,
+        $iPriority = 1
+    ): \AssetsBundle\Service\Service {
         // Assets rendering
-        $this->listeners[] = $oEventManager->attach(\Laminas\Mvc\MvcEvent::EVENT_RENDER, array($this, 'renderAssets'), $iPriority);
+        $this->listeners[] = $oEventManager->attach(
+            \Laminas\Mvc\MvcEvent::EVENT_RENDER,
+            array($this, 'renderAssets'),
+            $iPriority
+        );
 
         // MVC errors
 
@@ -56,7 +61,7 @@ class Service implements \Laminas\EventManager\ListenerAggregateInterface
      * @param \Laminas\EventManager\EventManagerInterface $oEventManager
      * @return \AssetsBundle\Service\Service
      */
-    public function detach(\Laminas\EventManager\EventManagerInterface $oEventManager) : \AssetsBundle\Service\Service
+    public function detach(\Laminas\EventManager\EventManagerInterface $oEventManager): \AssetsBundle\Service\Service
     {
         foreach ($this->listeners as $iIndex => $oCallback) {
             if ($oEventManager->detach($oCallback)) {
@@ -72,7 +77,7 @@ class Service implements \Laminas\EventManager\ListenerAggregateInterface
      * @param \Laminas\Mvc\MvcEvent $oEvent
      * @return \AssetsBundle\Service\Service
      */
-    public function renderAssets(\Laminas\Mvc\MvcEvent $oEvent) : \AssetsBundle\Service\Service
+    public function renderAssets(\Laminas\Mvc\MvcEvent $oEvent): \AssetsBundle\Service\Service
     {
 
         // Retrieve service manager
@@ -99,7 +104,10 @@ class Service implements \Laminas\EventManager\ListenerAggregateInterface
             // Retrieve controller
             if ($sControllerName = $oRouteMatch->getParam('controller')) {
                 $oControllerManager = $oServiceManager->get('ControllerManager');
-                if ($oControllerManager->has($sControllerName) && ($oController = $oControllerManager->get($sControllerName))) {
+                if (
+                    $oControllerManager->has($sControllerName)
+                    && ($oController = $oControllerManager->get($sControllerName))
+                ) {
                     $oOptions->setControllerName($sControllerName);
                     $sControllerClass = get_class($oController);
                     if ($sModuleName = substr($sControllerClass, 0, strpos($sControllerClass, '\\'))) {
@@ -128,7 +136,7 @@ class Service implements \Laminas\EventManager\ListenerAggregateInterface
             $oAssetFilesManager->getCachedAssetsFiles(\AssetsBundle\AssetFile\AssetFile::ASSET_CSS),
             $oAssetFilesManager->getCachedAssetsFiles(\AssetsBundle\AssetFile\AssetFile::ASSET_JS)
         );
-        
+
         // Render Css and Js assets
         $this->displayAssets($aAssets);
 
@@ -146,7 +154,7 @@ class Service implements \Laminas\EventManager\ListenerAggregateInterface
      * @throws \InvalidArgumentException
      * @throws \DomainException
      */
-    protected function displayAssets(array $aAssetFiles) : \AssetsBundle\Service\Service
+    protected function displayAssets(array $aAssetFiles): \AssetsBundle\Service\Service
     {
         // Retrieve options
         $oOptions = $this->getOptions();
@@ -168,15 +176,26 @@ class Service implements \Laminas\EventManager\ListenerAggregateInterface
 
             switch ($sAssetFileType = $oAssetFile->getAssetFileType()) {
                 case \AssetsBundle\AssetFile\AssetFile::ASSET_JS:
-                    $oRendererPlugin = isset($aRendererPlugins[$sAssetFileType]) ? $aRendererPlugins[$sAssetFileType] : $aRendererPlugins[$sAssetFileType] = $oOptions->getViewHelperPluginForAssetFileType($sAssetFileType);
+                    $oRendererPlugin = isset($aRendererPlugins[$sAssetFileType])
+                        ? $aRendererPlugins[$sAssetFileType]
+                        : $aRendererPlugins[$sAssetFileType] = $oOptions
+                            ->getViewHelperPluginForAssetFileType($sAssetFileType);
                     $oRendererPlugin->appendFile($oOptions->getAssetFileBaseUrl($oAssetFile, $iLastModifiedTime));
                     break;
                 case \AssetsBundle\AssetFile\AssetFile::ASSET_CSS:
-                    $oRendererPlugin = isset($aRendererPlugins[$sAssetFileType]) ? $aRendererPlugins[$sAssetFileType] : $aRendererPlugins[$sAssetFileType] = $oOptions->getViewHelperPluginForAssetFileType($sAssetFileType);
-                    $oRendererPlugin->appendStylesheet($oOptions->getAssetFileBaseUrl($oAssetFile, $iLastModifiedTime), 'all');
+                    $oRendererPlugin = isset($aRendererPlugins[$sAssetFileType])
+                        ? $aRendererPlugins[$sAssetFileType]
+                        : $aRendererPlugins[$sAssetFileType] = $oOptions
+                            ->getViewHelperPluginForAssetFileType($sAssetFileType);
+                    $oRendererPlugin->appendStylesheet(
+                        $oOptions->getAssetFileBaseUrl($oAssetFile, $iLastModifiedTime),
+                        'all'
+                    );
                     break;
                 default:
-                    throw new \DomainException('Asset\'s type "' . $oAssetFile->getAssetFileType() . '" can not be rendering as asset');
+                    throw new \DomainException(
+                        'Asset\'s type "' . $oAssetFile->getAssetFileType() . '" can not be rendering as asset'
+                    );
             }
         }
         return $this;
@@ -186,7 +205,7 @@ class Service implements \Laminas\EventManager\ListenerAggregateInterface
      * @param \AssetsBundle\Service\ServiceOptions $oOptions
      * @return \AssetsBundle\Service\Service
      */
-    public function setOptions(\AssetsBundle\Service\ServiceOptions $oOptions) : \AssetsBundle\Service\Service
+    public function setOptions(\AssetsBundle\Service\ServiceOptions $oOptions): \AssetsBundle\Service\Service
     {
         $this->options = $oOptions;
         if (isset($this->assetFilesManager)) {
@@ -199,17 +218,17 @@ class Service implements \Laminas\EventManager\ListenerAggregateInterface
      * @return \AssetsBundle\Service\ServiceOptions
      * @throws \LogicException
      */
-    public function getOptions() : \AssetsBundle\Service\ServiceOptions
+    public function getOptions(): \AssetsBundle\Service\ServiceOptions
     {
         if ($this->options instanceof \AssetsBundle\Service\ServiceOptions) {
-            return $this->options;            
+            return $this->options;
         }
         throw new \LogicException(
-            'Property "options" expects an instance of "\AssetsBundle\Service\ServiceOptions", "'.(
+            'Property "options" expects an instance of "\AssetsBundle\Service\ServiceOptions", "' . (
                 is_object($this->options)
                 ? get_class($this->options)
                 : gettype($this->options)
-            ).'" defined'
+            ) . '" defined'
         );
     }
 
@@ -217,8 +236,9 @@ class Service implements \Laminas\EventManager\ListenerAggregateInterface
      * @param \AssetsBundle\AssetFile\AssetFilesManager $oAssetFilesManager
      * @return \AssetsBundle\Service\Service
      */
-    public function setAssetFilesManager(\AssetsBundle\AssetFile\AssetFilesManager $oAssetFilesManager) : \AssetsBundle\Service\Service
-    {
+    public function setAssetFilesManager(
+        \AssetsBundle\AssetFile\AssetFilesManager $oAssetFilesManager
+    ): \AssetsBundle\Service\Service {
         $this->assetFilesManager = $oAssetFilesManager->setOptions($this->getOptions());
         return $this;
     }
@@ -226,7 +246,7 @@ class Service implements \Laminas\EventManager\ListenerAggregateInterface
     /**
      * @return \AssetsBundle\AssetFile\AssetFilesManager
      */
-    public function getAssetFilesManager() : \AssetsBundle\AssetFile\AssetFilesManager
+    public function getAssetFilesManager(): \AssetsBundle\AssetFile\AssetFilesManager
     {
         if (!($this->assetFilesManager instanceof \AssetsBundle\AssetFile\AssetFilesManager)) {
             $this->setAssetFilesManager(new \AssetsBundle\AssetFile\AssetFilesManager());

@@ -4,7 +4,6 @@ namespace AssetsBundleTest\Controller;
 
 class JsCustomControllerTest extends \Laminas\Test\PHPUnit\Controller\AbstractHttpControllerTestCase
 {
-
     /**
      * @var array
      */
@@ -102,8 +101,12 @@ class JsCustomControllerTest extends \Laminas\Test\PHPUnit\Controller\AbstractHt
                         ), true), preg_replace('/\?[0-9]*/', '', $this->getResponse()->getContent()));
 
 
-        $this->assertFileExists($oAssetsBundleService->getOptions()->getCachePath() . DIRECTORY_SEPARATOR . '_files/assets/js/jscustom.js');
-        $this->assertFileExists($oAssetsBundleService->getOptions()->getCachePath() . DIRECTORY_SEPARATOR . '_files/assets/js/jscustom.php');
+        $this->assertFileExists(
+            $oAssetsBundleService->getOptions()->getCachePath() . DIRECTORY_SEPARATOR . '_files/assets/js/jscustom.js'
+        );
+        $this->assertFileExists(
+            $oAssetsBundleService->getOptions()->getCachePath() . DIRECTORY_SEPARATOR . '_files/assets/js/jscustom.php'
+        );
     }
 
     public function testFileErrorActionInDevelopment()
@@ -153,7 +156,7 @@ class JsCustomControllerTest extends \Laminas\Test\PHPUnit\Controller\AbstractHt
         $this->assertControllerName('AssetsBundleTest\Controller\Test');
         $this->assertControllerClass('TestController');
         $this->assertMatchedRouteName('jscustom/definition');
-        
+
         $this->assertResponseHeaderContains('content-type', 'text/javascript');
 
         $sCacheExpectedPath = dirname(__DIR__) . '/../_files/expected/cache/prod';

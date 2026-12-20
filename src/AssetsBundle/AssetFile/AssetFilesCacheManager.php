@@ -4,7 +4,6 @@ namespace AssetsBundle\AssetFile;
 
 class AssetFilesCacheManager
 {
-
     /**
      * @var \AssetsBundle\Service\ServiceOptions
      */
@@ -32,17 +31,17 @@ class AssetFilesCacheManager
      * @return string
      * @throws \DomainException
      */
-    public function getAssetFileCachePath(\AssetsBundle\AssetFile\AssetFile $oAssetFile) : string
+    public function getAssetFileCachePath(\AssetsBundle\AssetFile\AssetFile $oAssetFile): string
     {
         switch ($sAssetType = $oAssetFile->getAssetFileType()) {
             case \AssetsBundle\AssetFile\AssetFile::ASSET_CSS:
             case \AssetsBundle\AssetFile\AssetFile::ASSET_JS:
                 // In production, css & js files have a unique name depending on current matching route
                 if ($this->getOptions()->isProduction()) {
-                    $sCacheFilePath = $this->getOptions()->getCacheFileName() . '.' . \AssetsBundle\AssetFile\AssetFile::getAssetFileDefaultExtension($sAssetType);
-                }
-                // In development, css & js files dirname are displayed for easy debugging
-                else {
+                    $sCacheFilePath = $this->getOptions()->getCacheFileName()
+                        . '.' . \AssetsBundle\AssetFile\AssetFile::getAssetFileDefaultExtension($sAssetType);
+                } else {
+                    // In development, css & js files dirname are displayed for easy debugging
                     $sCacheFilePath = $this->sanitizeAssetFilePath($oAssetFile);
                 }
                 break;
@@ -53,22 +52,30 @@ class AssetFilesCacheManager
                     throw new \DomainException('Asset\'s type "' . $sAssetType . '" can not be cached in production');
                 }
                 // In development, compilded css files are displayed in a single file for easy debugging
-                $sCacheFilePath = 'dev_' . $sAssetType . '_' . $this->getOptions()->getCacheFileName() . '.' . \AssetsBundle\AssetFile\AssetFile::getAssetFileCompiledExtension($sAssetType);
+                $sCacheFilePath = 'dev_'
+                    . $sAssetType . '_' . $this->getOptions()->getCacheFileName() . '.'
+                    . \AssetsBundle\AssetFile\AssetFile::getAssetFileCompiledExtension($sAssetType);
                 break;
             case \AssetsBundle\AssetFile\AssetFile::ASSET_MEDIA:
                 // In production, media dirname is encrypted
                 if ($this->getOptions()->isProduction()) {
-                    $sCacheFilePath = md5(dirname($sAssetFilePath = $oAssetFile->getAssetFilePath())) . DIRECTORY_SEPARATOR . basename($sAssetFilePath);
-                }
-                // In development, media dirname is displayed for easy debugging
-                else {
+                    $sCacheFilePath = md5(dirname($sAssetFilePath = $oAssetFile->getAssetFilePath()))
+                        . DIRECTORY_SEPARATOR . basename($sAssetFilePath);
+                } else {
+                    // In development, media dirname is displayed for easy debugging
                     $sCacheFilePath = $this->sanitizeAssetFilePath($oAssetFile);
                 }
                 break;
             default:
                 throw new \DomainException('Asset\'s type "' . $sAssetType . '" can not be cached');
         }
-        return $this->getOptions()->getCachePath() . DIRECTORY_SEPARATOR . str_replace($this->unwantedFilePathChars, '_', ltrim(str_ireplace(getcwd(), '', $sCacheFilePath), DIRECTORY_SEPARATOR));
+        return $this->getOptions()->getCachePath()
+            . DIRECTORY_SEPARATOR
+            . str_replace(
+                $this->unwantedFilePathChars,
+                '_',
+                ltrim(str_ireplace(getcwd(), '', $sCacheFilePath), DIRECTORY_SEPARATOR)
+            );
     }
 
     /**
@@ -76,16 +83,30 @@ class AssetFilesCacheManager
      * @return bool
      * @throws \InvalidArgumentException
      */
-    public function hasProductionCachedAssetFiles(string $sAssetFileType) : bool
+    public function hasProductionCachedAssetFiles(string $sAssetFileType): bool
     {
         if (!\AssetsBundle\AssetFile\AssetFile::assetFileTypeExists($sAssetFileType)) {
             throw new \InvalidArgumentException('Asset file type "' . $sAssetFileType . '" is not valid');
         }
 
-        if (in_array($sAssetFileType, array(\AssetsBundle\AssetFile\AssetFile::ASSET_CSS, \AssetsBundle\AssetFile\AssetFile::ASSET_JS))) {
-            return file_exists($this->getOptions()->getCachePath() . DIRECTORY_SEPARATOR . $this->getOptions()->getCacheFileName() . '.' . \AssetsBundle\AssetFile\AssetFile::getAssetFileDefaultExtension($sAssetFileType));
+        if (
+            in_array(
+                $sAssetFileType,
+                array(\AssetsBundle\AssetFile\AssetFile::ASSET_CSS, \AssetsBundle\AssetFile\AssetFile::ASSET_JS)
+            )
+        ) {
+            return file_exists(
+                $this->getOptions()->getCachePath()
+                    . DIRECTORY_SEPARATOR . $this->getOptions()->getCacheFileName() . '.'
+                    . \AssetsBundle\AssetFile\AssetFile::getAssetFileDefaultExtension($sAssetFileType)
+            );
         }
-        throw new \InvalidArgumentException(__METHOD__ . 'allows "' . \AssetsBundle\AssetFile\AssetFile::ASSET_CSS . '" & "' . \AssetsBundle\AssetFile\AssetFile::ASSET_JS . '" asset file type, "' . $sAssetFileType . '" given');
+        throw new \InvalidArgumentException(
+            __METHOD__
+                . 'allows "' . \AssetsBundle\AssetFile\AssetFile::ASSET_CSS . '" & "'
+                . \AssetsBundle\AssetFile\AssetFile::ASSET_JS . '" asset file type, "' . $sAssetFileType
+                . '" given'
+        );
     }
 
     /**
@@ -94,21 +115,36 @@ class AssetFilesCacheManager
      * @throws \InvalidArgumentException
      * @throws \LogicException
      */
-    public function getProductionCachedAssetFiles(string $sAssetFileType) : array
+    public function getProductionCachedAssetFiles(string $sAssetFileType): array
     {
         if (!\AssetsBundle\AssetFile\AssetFile::assetFileTypeExists($sAssetFileType)) {
             throw new \InvalidArgumentException('Asset file type "' . $sAssetFileType . '" is not valid');
         }
 
-        if (!in_array($sAssetFileType, array(\AssetsBundle\AssetFile\AssetFile::ASSET_CSS, \AssetsBundle\AssetFile\AssetFile::ASSET_JS))) {
-            throw new \InvalidArgumentException(__METHOD__ . 'allows "' . \AssetsBundle\AssetFile\AssetFile::ASSET_CSS . '" & "' . \AssetsBundle\AssetFile\AssetFile::ASSET_JS . '" asset file type, "' . $sAssetFileType . '" given');
+        if (
+            !in_array(
+                $sAssetFileType,
+                array(\AssetsBundle\AssetFile\AssetFile::ASSET_CSS, \AssetsBundle\AssetFile\AssetFile::ASSET_JS)
+            )
+        ) {
+            throw new \InvalidArgumentException(
+                __METHOD__
+                    . 'allows "' . \AssetsBundle\AssetFile\AssetFile::ASSET_CSS . '" & "'
+                    . \AssetsBundle\AssetFile\AssetFile::ASSET_JS . '" asset file type, "' . $sAssetFileType
+                    . '" given'
+            );
         }
-        
+
         $sCacheFileName = $this->getOptions()->getCacheFileName();
         $sCacheFileExtension = \AssetsBundle\AssetFile\AssetFile::getAssetFileDefaultExtension($sAssetFileType);
 
         $aAssetFiles = array();
-        foreach (glob($this->getOptions()->getCachePath() . DIRECTORY_SEPARATOR . $sCacheFileName . '*.' . $sCacheFileExtension) as $sAssetFilePath) {
+        foreach (
+            glob(
+                $this->getOptions()->getCachePath()
+                    . DIRECTORY_SEPARATOR . $sCacheFileName . '*.' . $sCacheFileExtension
+            ) as $sAssetFilePath
+        ) {
             $aAssetFiles[] = new \AssetsBundle\AssetFile\AssetFile(array(
                 'asset_file_path' => $sAssetFilePath,
                 'asset_file_type' => $sAssetFileType
@@ -123,14 +159,16 @@ class AssetFilesCacheManager
      * @return \AssetsBundle\AssetFile\AssetFile
      * @throws \LogicException
      */
-    public function cacheAssetFile(\AssetsBundle\AssetFile\AssetFile $oAssetFile, ?\AssetsBundle\AssetFile\AssetFile $oSourceAssetFile = null) : \AssetsBundle\AssetFile\AssetFile
-    {
+    public function cacheAssetFile(
+        \AssetsBundle\AssetFile\AssetFile $oAssetFile,
+        ?\AssetsBundle\AssetFile\AssetFile $oSourceAssetFile = null
+    ): \AssetsBundle\AssetFile\AssetFile {
 
         // Define source asset file
         if (!$oSourceAssetFile) {
             $oSourceAssetFile = $oAssetFile;
         }
-        
+
 
         // Check that file need to be cached
         if ($this->isAssetFileCached($oSourceAssetFile)) {
@@ -143,7 +181,9 @@ class AssetFilesCacheManager
         // Retrieve cache file directory path
         $sCacheFileDirPath = dirname($sCacheFilePath);
         if ($sCacheFileDirPath === '.') {
-            throw new \LogicException('Asset file cache path "' . $sCacheFilePath . '" does not provide a parent directory');
+            throw new \LogicException(
+                'Asset file cache path "' . $sCacheFilePath . '" does not provide a parent directory'
+            );
         }
 
         // Create directory if not exists
@@ -153,12 +193,18 @@ class AssetFilesCacheManager
                 throw new \RuntimeException('Error occurred while creating directory "' . $sCacheFileDirPath . '"');
             }
             if ($oException = \Laminas\Stdlib\ErrorHandler::stop()) {
-                throw new \RuntimeException('Error occurred while creating directory "' . $sCacheFileDirPath . '"', $oException->getCode(), $oException);
+                throw new \RuntimeException(
+                    'Error occurred while creating directory "' . $sCacheFileDirPath . '"',
+                    $oException->getCode(),
+                    $oException
+                );
             }
         } elseif (!is_writable($sCacheFileDirPath)) {
             \Laminas\Stdlib\ErrorHandler::start(\E_ALL);
             if (!chmod($sCacheFileDirPath, $this->getOptions()->getDirectoriesPermissions())) {
-                throw new \RuntimeException('Error occurred while changing mode on directory "' . $sCacheFileDirPath . '"');
+                throw new \RuntimeException(
+                    'Error occurred while changing mode on directory "' . $sCacheFileDirPath . '"'
+                );
             }
             \Laminas\Stdlib\ErrorHandler::stop(true);
         }
@@ -181,9 +227,8 @@ class AssetFilesCacheManager
             \Laminas\Stdlib\ErrorHandler::start(\E_ALL);
             fclose($oAssetFileFileHandle);
             \Laminas\Stdlib\ErrorHandler::stop(true);
-        }
-        // Cache local asset file
-        else {
+        } else {
+            // Cache local asset file
             \Laminas\Stdlib\ErrorHandler::start(\E_ALL);
             $sAssetFilePath = $oAssetFile->getAssetFilePath();
             if (!is_file($sAssetFilePath)) {
@@ -206,12 +251,16 @@ class AssetFilesCacheManager
      * @param \AssetsBundle\AssetFile\AssetFile $oAssetFile
      * @return bool
      */
-    public function isAssetFileCached(\AssetsBundle\AssetFile\AssetFile $oAssetFile) : bool
+    public function isAssetFileCached(\AssetsBundle\AssetFile\AssetFile $oAssetFile): bool
     {
         if (file_exists($sAssetFileCachedPath = $this->getAssetFileCachePath($oAssetFile))) {
             \Laminas\Stdlib\ErrorHandler::start(\E_ALL);
             // Can't retrieve last modified from url, don't reload it
-            $bIsUpdated = (!($iLastModified = $oAssetFile->getAssetFileLastModified()) && $oAssetFile->isAssetFilePathUrl()) ? true : ($iLastModified && filemtime($sAssetFileCachedPath) >= $iLastModified);
+            $bIsUpdated = (
+                !($iLastModified = $oAssetFile->getAssetFileLastModified()) && $oAssetFile->isAssetFilePathUrl()
+            )
+                ? true
+                : ($iLastModified && filemtime($sAssetFileCachedPath) >= $iLastModified);
             \Laminas\Stdlib\ErrorHandler::stop(true);
             return $bIsUpdated;
         }
@@ -222,21 +271,29 @@ class AssetFilesCacheManager
      * @param \AssetsBundle\AssetFile\AssetFile $oAssetFile
      * @return string
      */
-    public function sanitizeAssetFilePath(\AssetsBundle\AssetFile\AssetFile $oAssetFile) : string
+    public function sanitizeAssetFilePath(\AssetsBundle\AssetFile\AssetFile $oAssetFile): string
     {
         return $oAssetFile->isAssetFilePathUrl() ? str_replace(
-                        array_merge(array('/'), $this->unwantedFilePathChars),
+            array_merge(array('/'), $this->unwantedFilePathChars),
             '_',
-            implode('/', array_slice(explode('/', preg_replace('/http:\/\/|https:\/\/|www./', '', $oAssetFile->getAssetFilePath())), 0, 1))
-                ) : $oAssetFile->getAssetFilePath();
+            implode(
+                '/',
+                array_slice(
+                    explode('/', preg_replace('/http:\/\/|https:\/\/|www./', '', $oAssetFile->getAssetFilePath())),
+                    0,
+                    1
+                )
+            )
+        ) : $oAssetFile->getAssetFilePath();
     }
 
     /**
      * @param \AssetsBundle\Service\ServiceOptions $oOptions
      * @return \AssetsBundle\AssetFile\AssetFilesCacheManager
      */
-    public function setOptions(\AssetsBundle\Service\ServiceOptions $oOptions) : \AssetsBundle\AssetFile\AssetFilesCacheManager
-    {
+    public function setOptions(
+        \AssetsBundle\Service\ServiceOptions $oOptions
+    ): \AssetsBundle\AssetFile\AssetFilesCacheManager {
         $this->options = $oOptions;
         return $this;
     }
@@ -245,17 +302,17 @@ class AssetFilesCacheManager
      * @return \AssetsBundle\Service\ServiceOptions
      * @throws \LogicException
      */
-    public function getOptions() : \AssetsBundle\Service\ServiceOptions
+    public function getOptions(): \AssetsBundle\Service\ServiceOptions
     {
         if ($this->options instanceof \AssetsBundle\Service\ServiceOptions) {
             return $this->options;
         }
         throw new \LogicException(
-            'Property "options" expects an instance of "\AssetsBundle\Service\ServiceOptions", "'.(
+            'Property "options" expects an instance of "\AssetsBundle\Service\ServiceOptions", "' . (
                 is_object($this->options)
                 ? get_class($this->options)
                 : gettype($this->options)
-            ).'" defined'
+            ) . '" defined'
         );
     }
 }

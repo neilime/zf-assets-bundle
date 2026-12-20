@@ -3,9 +3,8 @@
 namespace AssetsBundle;
 
 class Module implements
-\Laminas\ModuleManager\Feature\ConfigProviderInterface
+    \Laminas\ModuleManager\Feature\ConfigProviderInterface
 {
-
     /**
      * @param \Laminas\EventManager\EventInterface $oEvent
      */

@@ -4,13 +4,12 @@ namespace AssetsBundle\AssetFile\AssetFileFilter\ImageAssetFileFilter;
 
 abstract class AbstractImageAssetFileFilter extends \AssetsBundle\AssetFile\AssetFileFilter\AbstractAssetFileFilter
 {
-
     /**
      * @param string $sContent
      * @param string $sFilePath
      * @return string
      */
-    protected function filterContent(string $sContent, string $sFilePath) : string
+    protected function filterContent(string $sContent, string $sFilePath): string
     {
         // If asset file should not be optimized, return raw content
         if (!$this->assetFileShouldBeOptimize($sContent)) {
@@ -37,7 +36,7 @@ abstract class AbstractImageAssetFileFilter extends \AssetsBundle\AssetFile\Asse
      * @param string $sContent
      * @return bool
      */
-    protected function assetFileShouldBeOptimize(string $sContent) : bool
+    protected function assetFileShouldBeOptimize(string $sContent): bool
     {
         return $sContent && function_exists('imagecreatefromstring');
     }
@@ -46,5 +45,5 @@ abstract class AbstractImageAssetFileFilter extends \AssetsBundle\AssetFile\Asse
      * @param \GdImage $rImage
      * @return string
      */
-    abstract protected function optimizeImage(\GdImage $rImage) : string;
+    abstract protected function optimizeImage(\GdImage $rImage): string;
 }

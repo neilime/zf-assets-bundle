@@ -4,7 +4,6 @@ namespace AssetsBundleTest\AssetFile;
 
 class AssetFilesManagerTest extends \PHPUnit\Framework\TestCase
 {
-
     /**
      * @var \AssetsBundle\AssetFile\AssetFilesManager
      */
@@ -21,11 +20,18 @@ class AssetFilesManagerTest extends \PHPUnit\Framework\TestCase
     public function testRewriteDataUrl()
     {
         $aMatches = array(
-            'url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAyCAYAAACd+7GKAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAClJREFUeNpi/v//vwMTAwPDfzjBgMpFI/7hFSOT9Y8qRuF3JLoHAQIMAHYtMmRA+CugAAAAAElFTkSuQmCC)',
-            'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAyCAYAAACd+7GKAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAClJREFUeNpi/v//vwMTAwPDfzjBgMpFI/7hFSOT9Y8qRuF3JLoHAQIMAHYtMmRA+CugAAAAAElFTkSuQmCC'
+            'url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAyCAYAAACd+7GKA'
+                . 'AAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAClJREFUeNpi/v//vwMTA'
+                . 'wPDfzjBgMpFI/7hFSOT9Y8qRuF3JLoHAQIMAHYtMmRA+CugAAAAAElFTkSuQmCC)',
+            'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAyCAYAAACd+7GKAAAAG'
+                . 'XRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAClJREFUeNpi/v//vwMTAwPDf'
+                . 'zjBgMpFI/7hFSOT9Y8qRuF3JLoHAQIMAHYtMmRA+CugAAAAAElFTkSuQmCC'
         );
 
-        $this->assertSame($aMatches[0], $this->assetFilesManager->rewriteUrl($aMatches, new \AssetsBundle\AssetFile\AssetFile()));
+        $this->assertSame(
+            $aMatches[0],
+            $this->assetFilesManager->rewriteUrl($aMatches, new \AssetsBundle\AssetFile\AssetFile())
+        );
     }
 
     public function testInvalidImageFailsWithoutLeakingTheErrorHandler(): void

@@ -4,7 +4,6 @@ namespace AssetsBundle\AssetFile;
 
 class AssetFilesManager
 {
-
     /**
      * @var \AssetsBundle\Service\ServiceOptions
      */
@@ -82,7 +81,12 @@ class AssetFilesManager
                         $this->cacheCssAssetFiles();
                         break;
                     default:
-                        throw new \DomainException('Only "' . \AssetsBundle\AssetFile\AssetFile::ASSET_JS . '" & "' . \AssetsBundle\AssetFile\AssetFile::ASSET_CSS . '" assets file type can be retrieved');
+                        throw new \DomainException(
+                            'Only "'
+                                . \AssetsBundle\AssetFile\AssetFile::ASSET_JS . '" & "'
+                                . \AssetsBundle\AssetFile\AssetFile::ASSET_CSS
+                                . '" assets file type can be retrieved'
+                        );
                 }
             }
             return $oAssetFilesCacheManager->getProductionCachedAssetFiles($sAssetFileType);
@@ -95,7 +99,11 @@ class AssetFilesManager
             case \AssetsBundle\AssetFile\AssetFile::ASSET_CSS:
                 return $this->cacheCssAssetFiles();
             default:
-                throw new \DomainException('Only "' . \AssetsBundle\AssetFile\AssetFile::ASSET_JS . '" & "' . \AssetsBundle\AssetFile\AssetFile::ASSET_CSS . '" assets file type can be retrieved');
+                throw new \DomainException(
+                    'Only "'
+                        . \AssetsBundle\AssetFile\AssetFile::ASSET_JS . '" & "'
+                        . \AssetsBundle\AssetFile\AssetFile::ASSET_CSS . '" assets file type can be retrieved'
+                );
         }
     }
 
@@ -104,7 +112,7 @@ class AssetFilesManager
      *
      * @return array
      */
-    protected function cacheCssAssetFiles() : array
+    protected function cacheCssAssetFiles(): array
     {
 
         // Cache media asset files
@@ -115,7 +123,9 @@ class AssetFilesManager
             $oAssetFileFiltersManager = $this->getAssetFileFiltersManager();
 
             // Retrieve Css file filter if available
-            $oCssFileFilter = $oAssetFileFiltersManager->has(\AssetsBundle\AssetFile\AssetFile::ASSET_CSS) ? $oAssetFileFiltersManager->get(\AssetsBundle\AssetFile\AssetFile::ASSET_CSS) : null;
+            $oCssFileFilter = $oAssetFileFiltersManager->has(\AssetsBundle\AssetFile\AssetFile::ASSET_CSS)
+                ? $oAssetFileFiltersManager->get(\AssetsBundle\AssetFile\AssetFile::ASSET_CSS)
+                : null;
 
             // Create tmp asset file
             $oTmpAssetFile = $this->createTmpAssetFile(\AssetsBundle\AssetFile\AssetFile::ASSET_CSS);
@@ -124,10 +134,12 @@ class AssetFilesManager
             foreach ($this->cacheCompiledCssAssetFiles() as $oAssetFile) {
                 $oTmpAssetFile->setAssetFileContents($this->rewriteAssetFileUrls(
                     // File content
-                    $oCssFileFilter ? $oCssFileFilter->filterAssetFile($oAssetFile) : $oAssetFile->getAssetFileContents(),
+                    $oCssFileFilter
+                        ? $oCssFileFilter->filterAssetFile($oAssetFile)
+                        : $oAssetFile->getAssetFileContents(),
                     // Current asset file
                     $oAssetFile
-                ). PHP_EOL);
+                ) . PHP_EOL);
 
                 // Remove temp less asset file
                 \Laminas\Stdlib\ErrorHandler::start(\E_ALL);
@@ -136,10 +148,16 @@ class AssetFilesManager
             }
 
             // Merge css asset files
-            foreach ($this->getAssetFilesConfiguration()->getAssetFiles(\AssetsBundle\AssetFile\AssetFile::ASSET_CSS) as $oAssetFile) {
+            foreach (
+                $this
+                    ->getAssetFilesConfiguration()
+                    ->getAssetFiles(\AssetsBundle\AssetFile\AssetFile::ASSET_CSS) as $oAssetFile
+            ) {
                 $oTmpAssetFile->setAssetFileContents($this->rewriteAssetFileUrls(
                     // File content
-                    $oCssFileFilter ? $oCssFileFilter->filterAssetFile($oAssetFile) : $oAssetFile->getAssetFileContents(),
+                    $oCssFileFilter
+                        ? $oCssFileFilter->filterAssetFile($oAssetFile)
+                        : $oAssetFile->getAssetFileContents(),
                     // Current asset file
                     $oAssetFile
                 ) . PHP_EOL);
@@ -157,7 +175,11 @@ class AssetFilesManager
 
         // Retrieve asset files cache manager
         $oAssetFilesCacheManager = $this->getAssetFilesCacheManager();
-        foreach ($this->getAssetFilesConfiguration()->getAssetFiles(\AssetsBundle\AssetFile\AssetFile::ASSET_CSS) as $oAssetFile) {
+        foreach (
+            $this
+                ->getAssetFilesConfiguration()
+                ->getAssetFiles(\AssetsBundle\AssetFile\AssetFile::ASSET_CSS) as $oAssetFile
+        ) {
             // Cache asset file if not empty
             if ($oAssetFile->getAssetFileSize()) {
                 $aAssetFiles[] = $oAssetFilesCacheManager->cacheAssetFile($oAssetFile);
@@ -171,7 +193,7 @@ class AssetFilesManager
      *
      * @return array
      */
-    protected function cacheCompiledCssAssetFiles() : array
+    protected function cacheCompiledCssAssetFiles(): array
     {
         $aCompiledAssetFiles = array();
         $bIsProduction = $this->getOptions()->isProduction();
@@ -182,7 +204,7 @@ class AssetFilesManager
             if ($bIsProduction) {
                 $oTmpAssetFile->setAssetFileType($sCompiledExtension);
             }
-            
+
             // Retrieve Asset file cache manager;
             $oAssetFilesCacheManager = $this->getAssetFilesCacheManager();
 
@@ -207,10 +229,10 @@ class AssetFilesManager
                 // If asset file is a php file, retrieve its content and add it as final file content
                 if ($oAssetFile->getAssetFileExtension() === 'php') {
                     $sTmpContent = $oAssetFile->getAssetFileContents();
-                }
-                // Else import it in final file
-                else {
-                    $sTmpContent = '@import "' . str_replace(DIRECTORY_SEPARATOR, '/', $oAssetFile->getAssetFilePath()) . '";';
+                } else {
+                    // Else import it in final file
+                    $sTmpContent = '@import "'
+                        . str_replace(DIRECTORY_SEPARATOR, '/', $oAssetFile->getAssetFilePath()) . '";';
                 }
 
                 if ($sTmpContent) {
@@ -232,8 +254,11 @@ class AssetFilesManager
             }
 
             // Run asset file filter
-            $sAssetFileFilteredContent = $this->getAssetFileFiltersManager()->get($sAssetType)->filterAssetFile($oTmpAssetFile);
-            
+            $sAssetFileFilteredContent = $this
+                ->getAssetFileFiltersManager()
+                ->get($sAssetType)
+                ->filterAssetFile($oTmpAssetFile);
+
             // If filtered content is empty no need to handle it
             if (! $sAssetFileFilteredContent) {
                 continue;
@@ -243,7 +268,8 @@ class AssetFilesManager
             if (isset($aCompiledAssetFiles[$sCompiledExtension])) {
                 $oCompiledAssetFile = $aCompiledAssetFiles[$sCompiledExtension];
             } else {
-                $oCompiledAssetFile = $aCompiledAssetFiles[$sCompiledExtension] = $this->createTmpAssetFile($sAssetType);
+                $oCompiledAssetFile = $aCompiledAssetFiles[$sCompiledExtension] = $this
+                    ->createTmpAssetFile($sAssetType);
                 $oCompiledAssetFile->setAssetFileType($oTmpAssetFile->getAssetFileType());
             }
 
@@ -265,20 +291,28 @@ class AssetFilesManager
      *
      * @return array
      */
-    protected function cacheJsAssetFiles() : array
+    protected function cacheJsAssetFiles(): array
     {
         if ($this->getOptions()->isProduction()) {
             // Retrieve asset file filters manager
             $oAssetFileFiltersManager = $this->getAssetFileFiltersManager();
 
             // Retrieve Js asset file filter if available
-            $oJsFileFilter = $oAssetFileFiltersManager->has(\AssetsBundle\AssetFile\AssetFile::ASSET_JS) ? $oAssetFileFiltersManager->get(\AssetsBundle\AssetFile\AssetFile::ASSET_JS) : null;
+            $oJsFileFilter = $oAssetFileFiltersManager->has(\AssetsBundle\AssetFile\AssetFile::ASSET_JS)
+                ? $oAssetFileFiltersManager->get(\AssetsBundle\AssetFile\AssetFile::ASSET_JS)
+                : null;
 
             // Create tmp asset file
             $oTmpAssetFile = $this->createTmpAssetFile(\AssetsBundle\AssetFile\AssetFile::ASSET_JS);
 
-            foreach ($this->getAssetFilesConfiguration()->getAssetFiles(\AssetsBundle\AssetFile\AssetFile::ASSET_JS) as $oAssetFile) {
-                $sAssetFileContent = $oJsFileFilter ? $oJsFileFilter->filterAssetFile($oAssetFile) : $oAssetFile->getAssetFileContents();
+            foreach (
+                $this
+                    ->getAssetFilesConfiguration()
+                    ->getAssetFiles(\AssetsBundle\AssetFile\AssetFile::ASSET_JS) as $oAssetFile
+            ) {
+                $sAssetFileContent = $oJsFileFilter
+                    ? $oJsFileFilter->filterAssetFile($oAssetFile)
+                    : $oAssetFile->getAssetFileContents();
                 $oTmpAssetFile->setAssetFileContents($sAssetFileContent . PHP_EOL);
             }
             if ($oTmpAssetFile->getAssetFileSize()) {
@@ -290,7 +324,11 @@ class AssetFilesManager
         // Retrieve asset files cache manager
         $oAssetFilesCacheManager = $this->getAssetFilesCacheManager();
         $aAssetFiles = array();
-        foreach ($this->getAssetFilesConfiguration()->getAssetFiles(\AssetsBundle\AssetFile\AssetFile::ASSET_JS) as $oAssetFile) {
+        foreach (
+            $this
+                ->getAssetFilesConfiguration()
+                ->getAssetFiles(\AssetsBundle\AssetFile\AssetFile::ASSET_JS) as $oAssetFile
+        ) {
             // Cache asset file if not empty
             if ($oAssetFile->getAssetFileSize()) {
                 $aAssetFiles[] = $oAssetFilesCacheManager->cacheAssetFile($oAssetFile);
@@ -304,7 +342,7 @@ class AssetFilesManager
      *
      * @return array
      */
-    protected function cacheMediaAssetFiles() : array
+    protected function cacheMediaAssetFiles(): array
     {
         $aAssetFileFilters = array();
         $aAssetFiles = array();
@@ -316,7 +354,11 @@ class AssetFilesManager
         $oAssetFileFiltersManager = $this->getAssetFileFiltersManager();
         $bIsProduction = $this->getOptions()->isProduction();
 
-        foreach ($this->getAssetFilesConfiguration()->getAssetFiles(\AssetsBundle\AssetFile\AssetFile::ASSET_MEDIA) as $oAssetFile) {
+        foreach (
+            $this
+                ->getAssetFilesConfiguration()
+                ->getAssetFiles(\AssetsBundle\AssetFile\AssetFile::ASSET_MEDIA) as $oAssetFile
+        ) {
             if ($oAssetFilesCacheManager->isAssetFileCached($oAssetFile)) {
                 $aAssetFiles[] = $oAssetFilesCacheManager->getAssetFileCachePath($oAssetFile);
                 continue;
@@ -325,7 +367,10 @@ class AssetFilesManager
                 if (array_key_exists($sAssetFileExtension = $oAssetFile->getAssetFileExtension(), $aAssetFileFilters)) {
                     $oMediaFileFilter = $aAssetFileFilters[$sAssetFileExtension];
                 } else {
-                    $oMediaFileFilter = $aAssetFileFilters[$sAssetFileExtension] = $oAssetFileFiltersManager->has($sAssetFileExtension) ? $oAssetFileFiltersManager->get($sAssetFileExtension) : null;
+                    $oMediaFileFilter = $aAssetFileFilters[$sAssetFileExtension] = $oAssetFileFiltersManager
+                        ->has($sAssetFileExtension)
+                        ? $oAssetFileFiltersManager->get($sAssetFileExtension)
+                        : null;
                 }
             } else {
                 $oMediaFileFilter = null;
@@ -352,8 +397,10 @@ class AssetFilesManager
      * @param \AssetsBundle\AssetFile\AssetFile $oAssetFile
      * @return string
      */
-    public function rewriteAssetFileUrls(string $sAssetFileContent, \AssetsBundle\AssetFile\AssetFile $oAssetFile) : string
-    {
+    public function rewriteAssetFileUrls(
+        string $sAssetFileContent,
+        \AssetsBundle\AssetFile\AssetFile $oAssetFile
+    ): string {
         // Callback for url rewriting
         $oRewriteUrlCallback = array($this, 'rewriteUrl');
         return preg_replace_callback('/url\(([^\)]+)\)/', function ($aMatches) use ($oAssetFile, $oRewriteUrlCallback) {
@@ -378,7 +425,9 @@ class AssetFilesManager
 
         // Remove quotes & double quotes from url
         $aFirstCharMatches = null;
-        $sFirstChar = preg_match('/^("|\'){1}/', $sUrl = trim($aMatches[1]), $aFirstCharMatches) ? $aFirstCharMatches[1] : '';
+        $sFirstChar = preg_match('/^("|\'){1}/', $sUrl = trim($aMatches[1]), $aFirstCharMatches)
+            ? $aFirstCharMatches[1]
+            : '';
         $sUrl = str_ireplace(array('"', '\''), '', $sUrl);
 
         // Data url
@@ -411,7 +460,12 @@ class AssetFilesManager
 
             $sAssetFileCachePath = $this->getAssetFilesCacheManager()->getAssetFileCachePath($oUrlAssetFile);
             if (!file_exists($sAssetFileCachePath)) {
-                throw new \LogicException('Media file "' . $oUrlAssetFile->getAssetFilePath() . '" used by "' . $oAssetFile->getAssetFilePath() . '" does not have been cached. Please add it into ["assets_bundle"]["assets"]["media"] configuration array');
+                throw new \LogicException(
+                    'Media file "'
+                        . $oUrlAssetFile->getAssetFilePath() . '" used by "' . $oAssetFile->getAssetFilePath()
+                        . '" does not have been cached. Please add it into '
+                            . '["assets_bundle"]["assets"]["media"] configuration array'
+                );
             }
 
             // Define cached file path
@@ -421,16 +475,25 @@ class AssetFilesManager
             $sAssetFileBaseUrl = $this->getOptions()->getAssetFileBaseUrl($oUrlAssetFile);
 
             // Add argument and / or anchor to asset file base url
-            $sAssetFileRealBaseUrl = $sFirstChar . $sAssetFileBaseUrl . (empty($sArguments) ? '' : '?' . $sArguments) . (empty($sAnchor) ? '' : '#' . $sAnchor) . $sFirstChar;
+            $sAssetFileRealBaseUrl = $sFirstChar
+                . $sAssetFileBaseUrl . (empty($sArguments) ? '' : '?' . $sArguments)
+                . (empty($sAnchor) ? '' : '#' . $sAnchor)
+                . $sFirstChar;
 
             // Return asset file base url
             return str_replace($aMatches[1], $sAssetFileRealBaseUrl, $aMatches[0]);
-        } // Remote relative url
-        elseif ($oAssetFile->isAssetFilePathUrl()) {
-            return str_replace($aMatches[1], $sFirstChar . dirname($oAssetFile->getAssetFilePath()) . '/' . ltrim($sUrl, '/') . $sFirstChar, $aMatches[0]);
-        } // URL is not an existing file
-        else {
-            throw new \LogicException('Url file "' . $sUrl . '" does not exist even relative with "' . $oAssetFile->getAssetFilePath() . '"');
+        } elseif ($oAssetFile->isAssetFilePathUrl()) {
+            // Remote relative url
+            return str_replace(
+                $aMatches[1],
+                $sFirstChar . dirname($oAssetFile->getAssetFilePath()) . '/' . ltrim($sUrl, '/') . $sFirstChar,
+                $aMatches[0]
+            );
+        } else {
+            // URL is not an existing file
+            throw new \LogicException(
+                'Url file "' . $sUrl . '" does not exist even relative with "' . $oAssetFile->getAssetFilePath() . '"'
+            );
         }
     }
 
@@ -439,7 +502,7 @@ class AssetFilesManager
      * @return \AssetsBundle\AssetFile\AssetFile
      * @throws \InvalidArgumentException
      */
-    protected function createTmpAssetFile(string $sAssetFileType) : \AssetsBundle\AssetFile\AssetFile
+    protected function createTmpAssetFile(string $sAssetFileType): \AssetsBundle\AssetFile\AssetFile
     {
         if (!\AssetsBundle\AssetFile\AssetFile::assetFileTypeExists($sAssetFileType)) {
             throw new \InvalidArgumentException('Asset file type "' . $sAssetFileType . '" is not valid');
@@ -462,8 +525,9 @@ class AssetFilesManager
      * @param \AssetsBundle\Service\ServiceOptions $oOptions
      * @return \AssetsBundle\AssetFile\AssetFilesManager
      */
-    public function setOptions(\AssetsBundle\Service\ServiceOptions $oOptions) : \AssetsBundle\AssetFile\AssetFilesManager
-    {
+    public function setOptions(
+        \AssetsBundle\Service\ServiceOptions $oOptions
+    ): \AssetsBundle\AssetFile\AssetFilesManager {
         $this->options = $oOptions;
         if (isset($this->assetFilesConfiguration)) {
             $this->getAssetFilesConfiguration()->setOptions($this->options);
@@ -482,17 +546,17 @@ class AssetFilesManager
      * @return \AssetsBundle\Service\ServiceOptions
      * @throws \LogicException
      */
-    public function getOptions() : \AssetsBundle\Service\ServiceOptions
+    public function getOptions(): \AssetsBundle\Service\ServiceOptions
     {
         if ($this->options instanceof \AssetsBundle\Service\ServiceOptions) {
             return $this->options;
         }
         throw new \LogicException(
-            'Property "options" expects an instance of "\AssetsBundle\Service\ServiceOptions", "'.(
+            'Property "options" expects an instance of "\AssetsBundle\Service\ServiceOptions", "' . (
                 is_object($this->options)
                 ? get_class($this->options)
                 : gettype($this->options)
-            ).'" defined'
+            ) . '" defined'
         );
     }
 
@@ -502,8 +566,9 @@ class AssetFilesManager
      * @param  \AssetsBundle\AssetFile\AssetFilesConfiguration $oAssetFilesConfiguration
      * @return \AssetsBundle\AssetFile\AssetFilesManager
      */
-    public function setAssetFilesConfiguration(\AssetsBundle\AssetFile\AssetFilesConfiguration $oAssetFilesConfiguration) : \AssetsBundle\AssetFile\AssetFilesManager
-    {
+    public function setAssetFilesConfiguration(
+        \AssetsBundle\AssetFile\AssetFilesConfiguration $oAssetFilesConfiguration
+    ): \AssetsBundle\AssetFile\AssetFilesManager {
         $this->assetFilesConfiguration = $oAssetFilesConfiguration->setOptions($this->getOptions());
         return $this;
     }
@@ -513,7 +578,7 @@ class AssetFilesManager
      *
      * @return \AssetsBundle\AssetFile\AssetFilesConfiguration
      */
-    public function getAssetFilesConfiguration() : \AssetsBundle\AssetFile\AssetFilesConfiguration
+    public function getAssetFilesConfiguration(): \AssetsBundle\AssetFile\AssetFilesConfiguration
     {
         if (!$this->assetFilesConfiguration instanceof \AssetsBundle\AssetFile\AssetFilesConfiguration) {
             $this->setAssetFilesConfiguration(new \AssetsBundle\AssetFile\AssetFilesConfiguration());
@@ -526,26 +591,28 @@ class AssetFilesManager
      *
      * @return bool
      */
-    public function hasAssetFileFiltersManager() : bool
+    public function hasAssetFileFiltersManager(): bool
     {
         return $this->assetFileFiltersManager instanceof \AssetsBundle\AssetFile\AssetFileFiltersManager;
     }
-    
+
     /**
      * Retrieve the asset file filters manager. Lazy loads an instance if none currently set.
      *
      * @return \AssetsBundle\AssetFile\AssetFileFiltersManager
      * @throws \LogicException
      */
-    public function getAssetFileFiltersManager() : \AssetsBundle\AssetFile\AssetFileFiltersManager
+    public function getAssetFileFiltersManager(): \AssetsBundle\AssetFile\AssetFileFiltersManager
     {
         if (!$this->assetFileFiltersManager instanceof \AssetsBundle\AssetFile\AssetFileFiltersManager) {
             throw new \LogicException(
-                'Property "assetFileFiltersManager" expects an instance of "\AssetsBundle\AssetFile\AssetFileFiltersManager", "'.(
+                'Property "assetFileFiltersManager" expects an instance of '
+                    . '"\AssetsBundle\AssetFile\AssetFileFiltersManager", "'
+                    . (
                     is_object($this->assetFileFiltersManager)
                     ? get_class($this->assetFileFiltersManager)
                     : gettype($this->assetFileFiltersManager)
-                ).'" defined'
+                ) . '" defined'
             );
         }
         return $this->assetFileFiltersManager;
@@ -557,8 +624,9 @@ class AssetFilesManager
      * @param \AssetsBundle\AssetFile\AssetFileFiltersManager $oAssetFileFiltersManager
      * @return \AssetsBundle\AssetFile\AssetFilesManager
      */
-    public function setAssetFileFiltersManager(\AssetsBundle\AssetFile\AssetFileFiltersManager $oAssetFileFiltersManager) : \AssetsBundle\AssetFile\AssetFilesManager
-    {
+    public function setAssetFileFiltersManager(
+        \AssetsBundle\AssetFile\AssetFileFiltersManager $oAssetFileFiltersManager
+    ): \AssetsBundle\AssetFile\AssetFilesManager {
         $this->assetFileFiltersManager = $oAssetFileFiltersManager->setOptions($this->getOptions());
         return $this;
     }
@@ -568,7 +636,7 @@ class AssetFilesManager
      *
      * @return \AssetsBundle\AssetFile\AssetFilesCacheManager
      */
-    public function getAssetFilesCacheManager() : \AssetsBundle\AssetFile\AssetFilesCacheManager
+    public function getAssetFilesCacheManager(): \AssetsBundle\AssetFile\AssetFilesCacheManager
     {
         if (!$this->assetFilesCacheManager instanceof \AssetsBundle\AssetFile\AssetFilesCacheManager) {
             $this->setAssetFilesCacheManager(new \AssetsBundle\AssetFile\AssetFilesCacheManager());

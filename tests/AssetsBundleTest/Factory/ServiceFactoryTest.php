@@ -4,7 +4,6 @@ namespace AssetsBundleTest\Factory;
 
 class ServiceFactoryTest extends \PHPUnit\Framework\TestCase
 {
-
     /**
      * @var array
      */
@@ -38,15 +37,16 @@ class ServiceFactoryTest extends \PHPUnit\Framework\TestCase
         $oServiceManager->setAllowOverride(false);
 
         $this->assertInstanceOf(
-           '\AssetsBundle\Service\Service',
-           $this->serviceFactory->__invoke(\AssetsBundleTest\Bootstrap::getServiceManager(), 'AssetsBundleService')
+            '\AssetsBundle\Service\Service',
+            $this->serviceFactory->__invoke(\AssetsBundleTest\Bootstrap::getServiceManager(), 'AssetsBundleService')
         );
     }
 
     public function testCreateServiceWithClassnameFilter()
     {
         $aConfiguration = $this->configuration;
-        $aConfiguration['assets_bundle']['filters']['css'] = 'AssetsBundle\AssetFile\AssetFileFilter\StyleAssetFileFilter\CssAssetFileFilter';
+        $aConfiguration['assets_bundle']['filters']['css'] =
+            'AssetsBundle\AssetFile\AssetFileFilter\StyleAssetFileFilter\CssAssetFileFilter';
 
         $oServiceManager = \AssetsBundleTest\Bootstrap::getServiceManager();
         $oServiceManager->setAllowOverride(true);
@@ -56,13 +56,14 @@ class ServiceFactoryTest extends \PHPUnit\Framework\TestCase
         $this->assertInstanceOf(
             '\AssetsBundle\Service\Service',
             $this->serviceFactory->__invoke(\AssetsBundleTest\Bootstrap::getServiceManager(), 'AssetsBundleService')
-         );
+        );
     }
 
     public function testCreateServiceWithClassnameRendererToStrategy()
     {
         $aConfiguration = $this->configuration;
-        $aConfiguration['assets_bundle']['rendererToStrategy']['zendviewrendererphprenderer'] = '\AssetsBundle\View\Strategy\ViewHelperStrategy';
+        $aConfiguration['assets_bundle']['rendererToStrategy']['zendviewrendererphprenderer'] =
+            '\AssetsBundle\View\Strategy\ViewHelperStrategy';
 
         $oServiceManager = \AssetsBundleTest\Bootstrap::getServiceManager();
         $oServiceManager->setAllowOverride(true);
@@ -70,8 +71,8 @@ class ServiceFactoryTest extends \PHPUnit\Framework\TestCase
         $oServiceManager->setAllowOverride(false);
 
         $this->assertInstanceOf(
-           '\AssetsBundle\Service\Service',
-           $this->serviceFactory->__invoke(\AssetsBundleTest\Bootstrap::getServiceManager(), 'AssetsBundleService')
+            '\AssetsBundle\Service\Service',
+            $this->serviceFactory->__invoke(\AssetsBundleTest\Bootstrap::getServiceManager(), 'AssetsBundleService')
         );
     }
 
@@ -84,10 +85,10 @@ class ServiceFactoryTest extends \PHPUnit\Framework\TestCase
         $oServiceManager->setAllowOverride(true);
         $oServiceManager->setService('Config', $aConfiguration);
         $oServiceManager->setAllowOverride(false);
-        
+
         $this->assertInstanceOf(
-           '\AssetsBundle\Service\Service',
-           $this->serviceFactory->__invoke(\AssetsBundleTest\Bootstrap::getServiceManager(), 'AssetsBundleService')
+            '\AssetsBundle\Service\Service',
+            $this->serviceFactory->__invoke(\AssetsBundleTest\Bootstrap::getServiceManager(), 'AssetsBundleService')
         );
     }
 

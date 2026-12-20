@@ -2,8 +2,8 @@
 
 namespace AssetsBundleTest\View\Renderer;
 
-class JsCustomRendererTest extends \PHPUnit\Framework\TestCase {
-
+class JsCustomRendererTest extends \PHPUnit\Framework\TestCase
+{
     /**
      * @var \AssetsBundle\View\Renderer\JsCustomRenderer
      */
@@ -12,21 +12,27 @@ class JsCustomRendererTest extends \PHPUnit\Framework\TestCase {
     /**
      * @see PHPUnit\Framework\TestCase::setUp()
      */
-    protected function setUp(): void {
+    protected function setUp(): void
+    {
         $this->jsCustomRenderer = new \AssetsBundle\View\Renderer\JsCustomRenderer();
     }
 
-    public function testGetEngine() {
+    public function testGetEngine()
+    {
         $this->assertEquals($this->jsCustomRenderer, $this->jsCustomRenderer->getEngine());
     }
 
-    public function testSetResolver() {
-        $this->assertEquals($this->jsCustomRenderer, $this->jsCustomRenderer->setResolver(\AssetsBundleTest\Bootstrap::getServiceManager()->get('ViewResolver')));
+    public function testSetResolver()
+    {
+        $this->assertEquals(
+            $this->jsCustomRenderer,
+            $this->jsCustomRenderer->setResolver(\AssetsBundleTest\Bootstrap::getServiceManager()->get('ViewResolver'))
+        );
     }
 
-    public function testRenderWithWrongViewModel() {
+    public function testRenderWithWrongViewModel()
+    {
         $this->expectException(\InvalidArgumentException::class);
         $this->jsCustomRenderer->render('wrong');
     }
-
 }

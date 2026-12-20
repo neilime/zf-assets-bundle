@@ -4,7 +4,6 @@ namespace AssetsBundle\AssetFile\AssetFileFilter\StyleAssetFileFilter;
 
 class CssAssetFileFilter extends \AssetsBundle\AssetFile\AssetFileFilter\AbstractAssetFileFilter
 {
-
     /**
      * @var string
      */
@@ -20,7 +19,7 @@ class CssAssetFileFilter extends \AssetsBundle\AssetFile\AssetFileFilter\Abstrac
      * @param string $sFilePath
      * @return string
      */
-    protected function filterContent(string $sContent, string $sFilePath) : string
+    protected function filterContent(string $sContent, string $sFilePath): string
     {
         return $this->getEngine()->run($sContent);
     }
@@ -29,17 +28,17 @@ class CssAssetFileFilter extends \AssetsBundle\AssetFile\AssetFileFilter\Abstrac
      * @return \tubalmartin\CssMin\Minifier
      * @throws \LogicException
      */
-    protected function getEngine() : \tubalmartin\CssMin\Minifier
+    protected function getEngine(): \tubalmartin\CssMin\Minifier
     {
         $sClassName = '\\tubalmartin\\CssMin\\Minifier';
         if (!class_exists($sClassName)) {
-            throw new \LogicException('"'. $sClassName. '" class does not exist');
+            throw new \LogicException('"' . $sClassName . '" class does not exist');
         }
 
         if (is_a($this->engine, $sClassName)) {
             return $this->engine;
         }
-       
+
         return $this->engine = new $sClassName();
     }
 }

@@ -4,7 +4,6 @@ namespace AssetsBundle\AssetFile;
 
 class AssetFileFiltersManager extends \Laminas\ServiceManager\AbstractPluginManager
 {
-
     /**
      * Whether or not changes may be made to this instance.
      *
@@ -17,13 +16,14 @@ class AssetFileFiltersManager extends \Laminas\ServiceManager\AbstractPluginMana
      */
     protected $options;
 
-    public function getRegisteredAssetFileFilters() : array
+    public function getRegisteredAssetFileFilters(): array
     {
         return array_keys($this->services);
     }
 
     /**
-     * Validate the plugin. Checks that the filter loaded is an instance of \AssetsBundle\AssetFile\AssetFileFilter\AssetFileFilterInterface
+     * Validate the plugin. Checks that the filter loaded is an instance of
+     * \AssetsBundle\AssetFile\AssetFileFilter\AssetFileFilterInterface
      * @param mixed $oAssetsFilter
      * @throws \RuntimeException
      */
@@ -33,8 +33,11 @@ class AssetFileFiltersManager extends \Laminas\ServiceManager\AbstractPluginMana
             return;
         }
         throw new \RuntimeException(sprintf(
-                'Assets Filter expects an instance of \AssetsBundle\AssetFile\AssetFileFilter\AssetFileFilterInterface, "%s" given',
-            is_object($oAssetFileFilter) ? get_class($oAssetFileFilter) : (is_scalar($oAssetFileFilter) ? $oAssetFileFilter : gettype($oAssetFileFilter))
+            'Assets Filter expects an instance of '
+                . '\AssetsBundle\AssetFile\AssetFileFilter\AssetFileFilterInterface, "%s" given',
+            is_object($oAssetFileFilter)
+                ? get_class($oAssetFileFilter)
+                : (is_scalar($oAssetFileFilter) ? $oAssetFileFilter : gettype($oAssetFileFilter))
         ));
     }
 
@@ -58,8 +61,9 @@ class AssetFileFiltersManager extends \Laminas\ServiceManager\AbstractPluginMana
      * @param \AssetsBundle\Service\ServiceOptions $oOptions
      * @return \AssetsBundle\AssetFile\AssetFileFiltersManager
      */
-    public function setOptions(\AssetsBundle\Service\ServiceOptions $oOptions) : \AssetsBundle\AssetFile\AssetFileFiltersManager
-    {
+    public function setOptions(
+        \AssetsBundle\Service\ServiceOptions $oOptions
+    ): \AssetsBundle\AssetFile\AssetFileFiltersManager {
         $this->options = $oOptions;
         foreach ($this->services as $oAssetFileFilter) {
             $oAssetFileFilter->setOptions($oOptions);
@@ -71,17 +75,17 @@ class AssetFileFiltersManager extends \Laminas\ServiceManager\AbstractPluginMana
      * @return \AssetsBundle\Service\ServiceOptions
      * @throws \LogicException
      */
-    public function getOptions() : \AssetsBundle\Service\ServiceOptions
+    public function getOptions(): \AssetsBundle\Service\ServiceOptions
     {
         if ($this->options instanceof \AssetsBundle\Service\ServiceOptions) {
             return $this->options;
         }
         throw new \LogicException(
-            'Property "options" expects an instance of "\AssetsBundle\Service\ServiceOptions", "'.(
+            'Property "options" expects an instance of "\AssetsBundle\Service\ServiceOptions", "' . (
                 is_object($this->options)
                 ? get_class($this->options)
                 : gettype($this->options)
-            ).'" defined'
+            ) . '" defined'
         );
     }
 }

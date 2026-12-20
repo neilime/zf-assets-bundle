@@ -2,8 +2,8 @@
 
 namespace AssetsBundle\View\Renderer;
 
-class JsCustomRenderer implements \Laminas\View\Renderer\RendererInterface {
-
+class JsCustomRenderer implements \Laminas\View\Renderer\RendererInterface
+{
     /**
      * @var \Laminas\View\Resolver\ResolverInterface
      */
@@ -12,7 +12,8 @@ class JsCustomRenderer implements \Laminas\View\Renderer\RendererInterface {
     /**
      * @return \AssetsBundle\View\Renderer\JsRenderer
      */
-    public function getEngine() {
+    public function getEngine()
+    {
         return $this;
     }
 
@@ -21,7 +22,8 @@ class JsCustomRenderer implements \Laminas\View\Renderer\RendererInterface {
      * @param \Laminas\View\Resolver\ResolverInterface $oResolver
      * @return \AssetsBundle\View\Renderer\JsRenderer
      */
-    public function setResolver(\Laminas\View\Resolver\ResolverInterface $oResolver) {
+    public function setResolver(\Laminas\View\Resolver\ResolverInterface $oResolver)
+    {
         $this->resolver = $oResolver;
         return $this;
     }
@@ -34,10 +36,12 @@ class JsCustomRenderer implements \Laminas\View\Renderer\RendererInterface {
      * @throws \InvalidArgumentException
      * @throws \LogicException
      */
-    public function render($oViewModel, $aValues = null) {
+    public function render($oViewModel, $aValues = null)
+    {
         if (!($oViewModel instanceof \Laminas\View\Model\ViewModel)) {
             throw new \InvalidArgumentException(sprintf(
-                    'View Model expects an instance of \Laminas\View\Model\ViewModel, "%s" given', is_object($oViewModel) ? get_class($oViewModel) : gettype($oViewModel)
+                'View Model expects an instance of \Laminas\View\Model\ViewModel, "%s" given',
+                is_object($oViewModel) ? get_class($oViewModel) : gettype($oViewModel)
             ));
         }
         $aJsFiles = $oViewModel->getVariable('jsCustomFiles');
@@ -49,10 +53,13 @@ class JsCustomRenderer implements \Laminas\View\Renderer\RendererInterface {
             if ($oJsAssetFile instanceof \AssetsBundle\AssetFile\AssetFile) {
                 $sRetour .= $oJsAssetFile->getAssetFileContents() . PHP_EOL;
             } else {
-                throw new \LogicException('Js asset file expects an instance of \AssetsBundle\AssetFile\AssetFile, "' . (is_object($oJsAssetFile) ? get_class($oJsAssetFile) : gettype($oJsAssetFile)) . '" given');
+                throw new \LogicException(
+                    'Js asset file expects an instance of \AssetsBundle\AssetFile\AssetFile, "'
+                        . (is_object($oJsAssetFile) ? get_class($oJsAssetFile) : gettype($oJsAssetFile))
+                        . '" given'
+                );
             }
         }
         return $sRetour;
     }
-
 }
