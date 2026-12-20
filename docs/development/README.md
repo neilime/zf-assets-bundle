@@ -5,13 +5,14 @@ Use the PHP and Composer dependencies declared in
 
 ```sh
 composer install --no-scripts --no-plugins
-composer lint:ci
+composer lint
 composer test
 ```
 
-For CI reports, enable Xdebug coverage or PCOV and run `composer test:ci`.
-Reports are written to `build/`. Tests operate on local fixtures and clean their
-own generated asset directories.
+The shared workflow adds JUnit and Cobertura output to the same PHPUnit
+command. To inspect coverage locally, enable Xdebug coverage or PCOV and run
+`composer test -- --coverage-text`. Tests use local fixtures and clean up their
+generated asset directories.
 
 GitHub CI uses the shared HoverKraft PHP workflow. It discovers PHP versions
 from Composer, validates syntax and package metadata, runs PHPUnit and checks a
