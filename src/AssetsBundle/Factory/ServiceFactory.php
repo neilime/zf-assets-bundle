@@ -2,6 +2,9 @@
 
 namespace AssetsBundle\Factory;
 
+use AssetsBundle\AssetFile\AssetFileFilter\AssetFileFilterInterface;
+use Psr\Container\ContainerInterface;
+
 class ServiceFactory implements \Laminas\ServiceManager\Factory\FactoryInterface
 {
     /**
@@ -45,65 +48,54 @@ class ServiceFactory implements \Laminas\ServiceManager\Factory\FactoryInterface
                 $oAssetFilesManager->setAssetFileFiltersManager($oAssetFileFiltersManager);
             }
 
-
             $oAssetFileFiltersManager = $oAssetFilesManager->getAssetFileFiltersManager();
-            foreach ($aFilters as $sFilterAliasName => $oFilter) {
-                if ($oFilter === null) {
+            foreach ($aFilters as $alias => $definition) {
+                if ($definition === null) {
                     continue;
                 }
-                if ($oFilter instanceof \AssetsBundle\AssetFile\AssetFileFilter\AssetFileFilterInterface) {
-                    $oAssetFileFiltersManager->setService($oFilter->getFilterName(), $oFilter);
-                    continue;
-                }
-                if (is_string($oFilter)) {
-                    $sFilterName = $oFilter;
-                    $oFilter = array();
-                } else {
-                    if ($oFilter instanceof \Traversable) {
-                        $oFilter = \Laminas\Stdlib\ArrayUtils::iteratorToArray($oFilter);
-                    }
-                    if (is_array($oFilter)) {
-                        if (isset($oFilter['filter_name'])) {
-                            $sFilterName = $oFilter['filter_name'];
-                            unset($oFilter['filter_name']);
-                        }
-                    } elseif (!is_array($oFilter)) {
-                        throw new \InvalidArgumentException(
-                            'Filter expect expects a string, an array or Traversable object; received "'
-                                . (is_object($oFilter) ? get_class($oFilter) : gettype($oFilter))
-                                . '"'
-                        );
-                    }
-                }
 
-                //Retrieve filter
-                if ($oServiceLocator->has($sFilterName)) {
-                    $oFilter = $oServiceLocator->get($sFilterName);
-                } elseif (class_exists($sFilterName)) {
-                    $oFilter = new $sFilterName($oFilter);
-                } else {
-                    throw new \InvalidArgumentException(
-                        'Filter "' . $sFilterName . '" is not an available service or an existing class'
-                    );
-                }
-
-                if ($oFilter instanceof \AssetsBundle\AssetFile\AssetFileFilter\AssetFileFilterInterface) {
-                    $oAssetFileFiltersManager->setService(
-                        $sAssetFileFilterName = $oFilter->getAssetFileFilterName(),
-                        $oFilter
-                    );
-                    if (!$oAssetFileFiltersManager->has($sFilterAliasName)) {
-                        $oAssetFileFiltersManager->setAlias($sFilterAliasName, $sAssetFileFilterName);
-                    }
-                } else {
-                    throw new \InvalidArgumentException(
-                        'Filter expects an instance of '
-                            . '\AssetsBundle\AssetFile\AssetFileFilter\AssetFileFilterInterface, "'
-                            . get_class($oFilter) . '" given'
-                    );
+                $filter = $this->resolveFilter($oServiceLocator, $definition);
+                $name = $filter->getAssetFileFilterName();
+                $oAssetFileFiltersManager->setService($name, $filter);
+                if (!$oAssetFileFiltersManager->has($alias)) {
+                    $oAssetFileFiltersManager->setAlias($alias, $name);
                 }
             }
         }
         return $oAssetsBundleService;
+    }
+
+    private function resolveFilter(ContainerInterface $container, mixed $definition): AssetFileFilterInterface
+    {
+        if ($definition instanceof AssetFileFilterInterface) {
+            return $definition;
+        }
+
+        if (is_string($definition)) {
+            $definition = ['filter_name' => $definition];
+        } elseif ($definition instanceof \Traversable) {
+            $definition = \Laminas\Stdlib\ArrayUtils::iteratorToArray($definition);
+        }
+
+        $name = is_array($definition) ? ($definition['filter_name'] ?? null) : null;
+        if (!is_string($name) || $name === '') {
+            throw new \InvalidArgumentException('A filter definition requires a non-empty "filter_name".');
+        }
+        unset($definition['filter_name']);
+
+        if ($container->has($name)) {
+            $filter = $container->get($name);
+        } elseif (class_exists($name)) {
+            $filter = new $name($definition);
+        } else {
+            throw new \InvalidArgumentException('Filter "' . $name . '" is not an available service or an existing class');
+        }
+
+        if (!$filter instanceof AssetFileFilterInterface) {
+            throw new \InvalidArgumentException(
+                'Filter "' . $name . '" must implement ' . AssetFileFilterInterface::class
+            );
+        }
+        return $filter;
     }
 }

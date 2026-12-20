@@ -741,21 +741,17 @@ class ServiceOptions extends \Laminas\Stdlib\AbstractOptions
      */
     public function getViewHelperPluginForAssetFileType(string $sAssetFileType): \Laminas\View\Helper\HelperInterface
     {
-        if (\AssetsBundle\AssetFile\AssetFile::assetFileTypeExists($sAssetFileType)) {
-            if (!is_array($this->view_helper_plugins)) {
-                throw new \LogicException('View helper plugins are undefined');
-            }
+        if (!\AssetsBundle\AssetFile\AssetFile::assetFileTypeExists($sAssetFileType)) {
+            throw new \InvalidArgumentException('Asset file type "' . $sAssetFileType . '" does not exist');
+        }
 
-            if (
-                isset($this->view_helper_plugins[$sAssetFileType])
-                && $this->view_helper_plugins[$sAssetFileType] instanceof \Laminas\View\Helper\HelperInterface
-            ) {
-                return $this->view_helper_plugins[$sAssetFileType];
-            }
+        $plugin = $this->getViewHelperPlugins()[$sAssetFileType] ?? null;
+        if (!$plugin instanceof \Laminas\View\Helper\HelperInterface) {
             throw new \InvalidArgumentException(
                 'View helper plugin for asset file type "' . $sAssetFileType . '" is undefined'
             );
         }
+        return $plugin;
     }
 
     /**

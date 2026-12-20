@@ -34,12 +34,12 @@ class AssetFile extends \Laminas\Stdlib\AbstractOptions
     protected $assetFilePath;
 
     /**
-     * @var string
+     * @var string|null
      */
     protected $assetFileContents;
 
     /**
-     * @var string
+     * @var int|null
      */
     protected $assetFileContentsLastRetrievedTime;
 
@@ -159,21 +159,21 @@ class AssetFile extends \Laminas\Stdlib\AbstractOptions
      */
     public function getAssetFileContents(): string
     {
-        if (
-            $this->assetFileContents
-            && (($iLastModified = $this->getAssetFileLastModified())
-                && $iLastModified < $this->assetFileContentsLastRetrievedTime)
-        ) {
-            return $this->assetFileContents;
-        }
-
         if (!$this->assetFileExists()) {
-            if ($this->assetFileContents) {
+            if (is_string($this->assetFileContents)) {
                 return $this->assetFileContents;
             }
             throw new \LogicException(
                 'Asset file "' . $this->getAssetFilePath() . '" does not exist, unable to retrieve its contents'
             );
+        }
+
+        if (
+            is_string($this->assetFileContents)
+            && (($iLastModified = $this->getAssetFileLastModified())
+                && $iLastModified < $this->assetFileContentsLastRetrievedTime)
+        ) {
+            return $this->assetFileContents;
         }
 
         $sAssetFilePath = $this->getAssetFilePath();
@@ -343,57 +343,21 @@ class AssetFile extends \Laminas\Stdlib\AbstractOptions
 
     public function assetFileContentEquals(\AssetsBundle\AssetFile\AssetFile $oAssetFile)
     {
-        // If files exists both
-        $bFileAExists = $this->assetFileExists();
-        $bFileBExists = $oAssetFile->assetFileExists();
+        return $this->contentHash() === $oAssetFile->contentHash();
+    }
 
-        $iFileASize = $bFileAExists ? $this->getAssetFileSize() : strlen($this->getAssetFileContent());
-        $iFileBSize = $bFileBExists ? $oAssetFile->getAssetFileSize() : strlen($oAssetFile->getAssetFileContent());
-
-        // Compare size first
-        if ($this->getAssetFileSize() !==  $oAssetFile->getAssetFileSize()) {
-            return false;
+    private function contentHash(): string
+    {
+        if (!$this->assetFileExists()) {
+            return hash('sha256', $this->getAssetFileContents());
         }
 
-        if ($bFileAExists && $bFileBExists) {
-            // Then compare content
-            $rFileHandleA = fopen($this->getAssetFilePath(), 'rb');
-            $rFileHandleB = fopen($oAssetFile->getAssetFilePath(), 'rb');
-
-            while (($sCharA = fread($rFileHandleA, 4096)) !== false) {
-                $sCharB = fread($rFileHandleB, 4096);
-                if ($sCharA !== $sCharB) {
-                    fclose($rFileHandleA);
-                    fclose($rFileHandleB);
-                    return false;
-                }
-            }
-
-            fclose($rFileHandleA);
-            fclose($rFileHandleB);
-
-            return true;
+        // Stream the original bytes without executing PHP assets or loading both files into memory.
+        $hash = hash_file('sha256', $this->getAssetFilePath());
+        if ($hash === false) {
+            throw new \RuntimeException('Unable to read asset file "' . $this->getAssetFilePath() . '"');
         }
-
-        if (!$bFileAExists && !$bFileBExists) {
-            return $this->getAssetFileContents() === $oAssetFile->getAssetFileContents();
-        }
-
-        $rFileHandle = fopen($bFileAExists ? $this->getAssetFilePath() : $oAssetFile->getAssetFilePath(), 'rb');
-        $sFileContent = $bFileAExists ? $this->getAssetFileContents() : $oAssetFile->getAssetFileContents();
-
-        $iCharLength = 4096;
-        $iCharsChecked = 0;
-        while (($sCharA = fread($rFileHandle, $iCharLength)) !== false) {
-            $sCharB = substr($sFileContent, $iCharsChecked, $iCharLength);
-            if ($sCharA !== $sCharB) {
-                fclose($rFileHandle);
-                return false;
-            }
-            $iCharsChecked += $iCharLength;
-        }
-
-        return true;
+        return $hash;
     }
 
     /**
