@@ -1,0 +1,20 @@
+name: Internal - CI checks
+
+on:
+  workflow_call:
+    outputs:
+      job-results:
+        description: Every check result, supplied automatically by GitHub.
+        value: ${{ toJSON(jobs) }}
+
+permissions: {}
+
+jobs:
+  php:
+    uses: hoverkraft-tech/ci-github-php/.github/workflows/continuous-integration.yml@5dd5263d33a291efc84282e9d259ea1327bb6e06 # PR #34 (unreleased)
+    permissions:
+      actions: read
+      contents: read
+    with:
+      extensions: mbstring, dom, xml, xmlwriter, curl, zip, intl, gd
+      package: "true"

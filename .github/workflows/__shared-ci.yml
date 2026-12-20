@@ -1,24 +1,16 @@
-name: Continuous integration
+name: Shared - Continuous Integration
+
 on:
-  push:
-    branches: [master]
-  pull_request:
-  merge_group:
-  workflow_dispatch:
   workflow_call:
+
 permissions: {}
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.number || github.ref }}-checks
-  cancel-in-progress: true
+
 jobs:
   checks:
-    uses: hoverkraft-tech/ci-github-php/.github/workflows/continuous-integration.yml@5dd5263d33a291efc84282e9d259ea1327bb6e06 # PR #34 (unreleased)
+    uses: $/.github/workflows/__checks.yml
     permissions:
       actions: read
       contents: read
-    with:
-      extensions: mbstring, dom, xml, xmlwriter, curl, zip, intl, gd
-      package: "true"
 
   reports:
     if: always()
@@ -32,7 +24,7 @@ jobs:
       id-token: write
       security-events: write
     with:
-      job-results: ${{ toJSON(needs) }}
+      job-results: ${{ needs.checks.outputs.job-results || toJSON(needs) }}
       lint-reporters: |
         annotations
         comment
