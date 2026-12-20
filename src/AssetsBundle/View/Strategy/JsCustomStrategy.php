@@ -4,7 +4,6 @@ namespace AssetsBundle\View\Strategy;
 
 class JsCustomStrategy implements \Laminas\EventManager\ListenerAggregateInterface
 {
-
     /**
      * @var \Laminas\ServiceManager\ServiceLocatorInterface
      */
@@ -29,8 +28,9 @@ class JsCustomStrategy implements \Laminas\EventManager\ListenerAggregateInterfa
      * @param \AssetsBundle\View\Renderer\JsCustomRenderer $oRenderer
      * @return \AssetsBundle\View\Strategy\JsCustomStrategy
      */
-    public function setRenderer(\AssetsBundle\View\Renderer\JsCustomRenderer $oRenderer) : \AssetsBundle\View\Strategy\JsCustomStrategy
-    {
+    public function setRenderer(
+        \AssetsBundle\View\Renderer\JsCustomRenderer $oRenderer
+    ): \AssetsBundle\View\Strategy\JsCustomStrategy {
         $this->renderer = $oRenderer;
         return $this;
     }
@@ -39,7 +39,7 @@ class JsCustomStrategy implements \Laminas\EventManager\ListenerAggregateInterfa
      * @throws \LogicException
      * @return \AssetsBundle\View\Renderer\JsCustomRenderer
      */
-    public function getRenderer() : \AssetsBundle\View\Renderer\JsCustomRenderer
+    public function getRenderer(): \AssetsBundle\View\Renderer\JsCustomRenderer
     {
         if ($this->renderer instanceof \AssetsBundle\View\Renderer\JsCustomRenderer) {
             return $this->renderer;
@@ -47,20 +47,20 @@ class JsCustomStrategy implements \Laminas\EventManager\ListenerAggregateInterfa
         throw new \LogicException('Renderer is undefined');
     }
 
-    public function setRouter(\Laminas\Router\RouteInterface $oRouter) : \AssetsBundle\View\Strategy\JsCustomStrategy
+    public function setRouter(\Laminas\Router\RouteInterface $oRouter): \AssetsBundle\View\Strategy\JsCustomStrategy
     {
         $this->router = $oRouter;
         return $this;
     }
 
-    public function getRouter() : \Laminas\Router\RouteInterface
+    public function getRouter(): \Laminas\Router\RouteInterface
     {
         if ($this->router instanceof \Laminas\Router\RouteInterface) {
             return $this->router;
         }
         throw new \LogicException('Router is undefined');
     }
-    
+
     /**
      * Attach the aggregate to the specified event manager
      * @param \Laminas\EventManager\EventManagerInterface $oEvents
@@ -69,8 +69,16 @@ class JsCustomStrategy implements \Laminas\EventManager\ListenerAggregateInterfa
      */
     public function attach(\Laminas\EventManager\EventManagerInterface $oEvents, $iPriority = 1)
     {
-        $this->listeners[] = $oEvents->attach(\Laminas\View\ViewEvent::EVENT_RENDERER, array($this, 'selectRenderer'), $iPriority);
-        $this->listeners[] = $oEvents->attach(\Laminas\View\ViewEvent::EVENT_RESPONSE, array($this, 'injectResponse'), $iPriority);
+        $this->listeners[] = $oEvents->attach(
+            \Laminas\View\ViewEvent::EVENT_RENDERER,
+            array($this, 'selectRenderer'),
+            $iPriority
+        );
+        $this->listeners[] = $oEvents->attach(
+            \Laminas\View\ViewEvent::EVENT_RESPONSE,
+            array($this, 'injectResponse'),
+            $iPriority
+        );
     }
 
     /**
@@ -88,7 +96,8 @@ class JsCustomStrategy implements \Laminas\EventManager\ListenerAggregateInterfa
     }
 
     /**
-     * Check if JsCustomStrategy has to be used (MVC action = \AssetsBundle\Mvc\Controller\AbstractActionController::JS_CUSTOM_ACTION)
+     * Check if JsCustomStrategy has to be used (MVC action =
+     * \AssetsBundle\Mvc\Controller\AbstractActionController::JS_CUSTOM_ACTION)
      * @param \Laminas\View\ViewEvent $oEvent
      * @throws \LogicException
      * @return void|\AssetsBundle\View\Renderer\JsCustomRenderer
@@ -100,11 +109,13 @@ class JsCustomStrategy implements \Laminas\EventManager\ListenerAggregateInterfa
             // Retrieve request
             ($oRequest = $oEvent->getRequest()) instanceof \Laminas\Http\Request
             // Retrieve route match
-            && ($oRouteMatch = $oRouter->match($oRequest)) instanceof \Laminas\Router\RouteMatch && $oRouteMatch->getParam('action') === \AssetsBundle\Mvc\Controller\AbstractActionController::JS_CUSTOM_ACTION
+            && ($oRouteMatch = $oRouter->match($oRequest)) instanceof \Laminas\Router\RouteMatch
+                && $oRouteMatch
+                    ->getParam('action') === \AssetsBundle\Mvc\Controller\AbstractActionController::JS_CUSTOM_ACTION
         ) {
             if (!($oViewModel = $oEvent->getModel()) instanceof \Laminas\View\Model\ViewModel) {
                 throw new \UnexpectedValueException(sprintf(
-                        'Event model expects an instance of "Laminas\View\Model\ViewModel", "%s" given',
+                    'Event model expects an instance of "Laminas\View\Model\ViewModel", "%s" given',
                     is_object($oViewModel) ? get_class($oViewModel) : gettype($oViewModel)
                 ));
             } elseif (($oException = $oViewModel->getVariable('exception')) instanceof \Exception) {
@@ -134,7 +145,9 @@ class JsCustomStrategy implements \Laminas\EventManager\ListenerAggregateInterfa
         }
         // jsCustomFiles is empty
         if (!is_array($aJsCustomFiles = $oEvent->getModel()->getVariable('jsCustomFiles'))) {
-            throw new \UnexpectedValueException('"jsCustomFiles" view\'s variable expects an array, "' . gettype($aJsCustomFiles) . '" given');
+            throw new \UnexpectedValueException(
+                '"jsCustomFiles" view\'s variable expects an array, "' . gettype($aJsCustomFiles) . '" given'
+            );
         }
 
         $sResponseContent = '';
@@ -142,11 +155,19 @@ class JsCustomStrategy implements \Laminas\EventManager\ListenerAggregateInterfa
             if ($oAssetFile instanceof \AssetsBundle\AssetFile\AssetFile) {
                 $sResponseContent .= $oAssetFile->getAssetFileContents() . PHP_EOL;
             } else {
-                throw new \UnexpectedValueException('"jsCustomFiles" view\'s variable must contains instance of \AssetsBundle\AssetFile\AssetFile, "' . (is_object($oAssetFile) ? get_class($oAssetFile) : gettype($oAssetFile)) . '" given');
+                throw new \UnexpectedValueException(
+                    '"jsCustomFiles" view\'s variable must contains instance of \AssetsBundle\AssetFile\AssetFile, "'
+                        . (is_object($oAssetFile) ? get_class($oAssetFile) : gettype($oAssetFile))
+                        . '" given'
+                );
             }
         }
 
         // Inject javascript in the response
-        $oEvent->getResponse()->setContent($sResponseContent)->getHeaders()->addHeaderLine('content-type', 'text/javascript');
+        $oEvent
+            ->getResponse()
+            ->setContent($sResponseContent)
+            ->getHeaders()
+            ->addHeaderLine('content-type', 'text/javascript');
     }
 }

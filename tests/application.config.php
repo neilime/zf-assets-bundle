@@ -1,4 +1,5 @@
 <?php
+
 return array(
     'modules' => array(
         'Laminas\Router',
@@ -6,7 +7,7 @@ return array(
     ),
     'module_listener_options' => array(
         'config_glob_paths'    => array(
-               __DIR__.'/configuration.php'
+               __DIR__ . '/configuration.php'
         ),
         'module_paths' => array(
             'module',

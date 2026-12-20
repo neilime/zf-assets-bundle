@@ -4,7 +4,6 @@ namespace AssetsBundleTest\View\Strategy;
 
 class JsCustomStrategyTest extends \PHPUnit\Framework\TestCase
 {
-
     /**
      * @var \AssetsBundle\View\Strategy\JsCustomStrategy
      */
@@ -49,7 +48,10 @@ class JsCustomStrategyTest extends \PHPUnit\Framework\TestCase
     public function testSelectRendererReturnNullByDefault()
     {
         $this->assertNull(
-            $this->jsCustomStrategy->setRouter(\AssetsBundleTest\Bootstrap::getServiceManager()->get('router'))->selectRenderer(new \Laminas\View\ViewEvent())
+            $this
+                ->jsCustomStrategy
+                ->setRouter(\AssetsBundleTest\Bootstrap::getServiceManager()->get('router'))
+                ->selectRenderer(new \Laminas\View\ViewEvent())
         );
     }
 

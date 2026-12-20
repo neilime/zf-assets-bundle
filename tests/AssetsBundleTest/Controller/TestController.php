@@ -2,30 +2,36 @@
 
 namespace AssetsBundleTest\Controller;
 
-class TestController extends \AssetsBundle\Mvc\Controller\AbstractActionController {
-
-    public function testAction() {
+class TestController extends \AssetsBundle\Mvc\Controller\AbstractActionController
+{
+    public function testAction()
+    {
         $oView = new \Laminas\View\Model\ViewModel();
         return $oView->setTemplate('test')->setTerminal(true);
     }
 
-    public function filerrorAction() {
+    public function filerrorAction()
+    {
         return $this->getResponse();
     }
 
-    public function fileErrorAction() {
+    public function fileErrorAction()
+    {
         return $this->getResponse();
     }
 
-    public function emptyAction() {
+    public function emptyAction()
+    {
         return $this->getResponse();
     }
 
-    public function exceptionAction() {
+    public function exceptionAction()
+    {
         return $this->getResponse();
     }
 
-    public function jscustomAction($sAction = null) {
+    public function jscustomAction($sAction = null)
+    {
         if (empty($sAction)) {
             $sAction = $this->params('js_action');
             if (empty($sAction)) {
@@ -49,5 +55,4 @@ class TestController extends \AssetsBundle\Mvc\Controller\AbstractActionControll
         }
         return $aJsFiles;
     }
-
 }

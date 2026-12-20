@@ -4,13 +4,13 @@ namespace AssetsBundle\AssetFile;
 
 class AssetFile extends \Laminas\Stdlib\AbstractOptions
 {
-    const ASSET_CSS = 'css';
-    const ASSET_JS = 'js';
-    const ASSET_LESS = 'less';
-    const ASSET_SCSS = 'scss';
-    const ASSET_MEDIA = 'media';
-    
-    const ALL_ASSET_TYPES = [
+    public const ASSET_CSS = 'css';
+    public const ASSET_JS = 'js';
+    public const ASSET_LESS = 'less';
+    public const ASSET_SCSS = 'scss';
+    public const ASSET_MEDIA = 'media';
+
+    public const ALL_ASSET_TYPES = [
         self::ASSET_CSS,
         self::ASSET_JS,
         self::ASSET_LESS,
@@ -18,7 +18,7 @@ class AssetFile extends \Laminas\Stdlib\AbstractOptions
         self::ASSET_MEDIA,
     ];
 
-    const COMPILED_CSS_TYPES = [
+    public const COMPILED_CSS_TYPES = [
         self::ASSET_LESS,
         self::ASSET_SCSS,
     ];
@@ -52,7 +52,7 @@ class AssetFile extends \Laminas\Stdlib\AbstractOptions
      * @return string
      * @throws \LogicException
      */
-    public function getAssetFileType() : string
+    public function getAssetFileType(): string
     {
         if (self::assetFileTypeExists($this->assetFileType)) {
             return $this->assetFileType;
@@ -65,7 +65,7 @@ class AssetFile extends \Laminas\Stdlib\AbstractOptions
      * @return \AssetsBundle\AssetFile\AssetFile
      * @throws \InvalidArgumentException
      */
-    public function setAssetFileType(string $sAssetFileType) : \AssetsBundle\AssetFile\AssetFile
+    public function setAssetFileType(string $sAssetFileType): \AssetsBundle\AssetFile\AssetFile
     {
         if (self::assetFileTypeExists($sAssetFileType)) {
             $this->assetFileType = $sAssetFileType;
@@ -78,7 +78,7 @@ class AssetFile extends \Laminas\Stdlib\AbstractOptions
      * @return string
      * @throws \LogicException
      */
-    public function getAssetFilePath() : string
+    public function getAssetFilePath(): string
     {
         if (is_string($this->assetFilePath)) {
             return $this->assetFilePath;
@@ -89,9 +89,10 @@ class AssetFile extends \Laminas\Stdlib\AbstractOptions
     /**
      * @return bool
      */
-    public function isAssetFilePathUrl() : bool
+    public function isAssetFilePathUrl(): bool
     {
-        return filter_var($sAssetFilePath = $this->getAssetFilePath(), FILTER_VALIDATE_URL) && preg_match('/^\/|http/', $sAssetFilePath);
+        return filter_var($sAssetFilePath = $this->getAssetFilePath(), FILTER_VALIDATE_URL)
+            && preg_match('/^\/|http/', $sAssetFilePath);
     }
 
     /**
@@ -99,10 +100,12 @@ class AssetFile extends \Laminas\Stdlib\AbstractOptions
      * @return \AssetsBundle\AssetFile\AssetFile
      * @throws \InvalidArgumentException
      */
-    public function setAssetFilePath(string $sAssetFilePath) : \AssetsBundle\AssetFile\AssetFile
+    public function setAssetFilePath(string $sAssetFilePath): \AssetsBundle\AssetFile\AssetFile
     {
         if (!is_string($sAssetFilePath)) {
-            throw new \InvalidArgumentException('Asset file path expects string, "' . gettype($sAssetFilePath) . '" given');
+            throw new \InvalidArgumentException(
+                'Asset file path expects string, "' . gettype($sAssetFilePath) . '" given'
+            );
         }
 
         // Reset asset file contents
@@ -117,7 +120,9 @@ class AssetFile extends \Laminas\Stdlib\AbstractOptions
         if (strpos($sAssetFilePath, '://') === false) {
             throw new \InvalidArgumentException('Asset\'s file "' . $sAssetFilePath . '" does not exist');
         } elseif (in_array($this->getAssetFileType(), self::COMPILED_CSS_TYPES, true)) {
-            throw new \InvalidArgumentException($this->getAssetFileType().' assets does not support urls, "' . $sAssetFilePath . '" given');
+            throw new \InvalidArgumentException(
+                $this->getAssetFileType() . ' assets does not support urls, "' . $sAssetFilePath . '" given'
+            );
         }
 
         if (!($sFilteredAssetFilePath = filter_var($sAssetFilePath, FILTER_VALIDATE_URL))) {
@@ -135,7 +140,9 @@ class AssetFile extends \Laminas\Stdlib\AbstractOptions
         $aMetaData = stream_get_meta_data($oFileHandle);
         \Laminas\Stdlib\ErrorHandler::stop(true);
         if (empty($aMetaData['uri'])) {
-            throw new \InvalidArgumentException('Unable to retrieve URI metadata from file "' . $sFilteredAssetFilePath . '"');
+            throw new \InvalidArgumentException(
+                'Unable to retrieve URI metadata from file "' . $sFilteredAssetFilePath . '"'
+            );
         }
         $this->assetFilePath = $aMetaData['uri'];
 
@@ -150,20 +157,23 @@ class AssetFile extends \Laminas\Stdlib\AbstractOptions
      * @return string
      * @throws \RuntimeException
      */
-    public function getAssetFileContents() : string
+    public function getAssetFileContents(): string
     {
         if (
-                $this->assetFileContents &&
-                (($iLastModified = $this->getAssetFileLastModified()) && $iLastModified < $this->assetFileContentsLastRetrievedTime)
+            $this->assetFileContents
+            && (($iLastModified = $this->getAssetFileLastModified())
+                && $iLastModified < $this->assetFileContentsLastRetrievedTime)
         ) {
             return $this->assetFileContents;
         }
 
-        if(!$this->assetFileExists()){
+        if (!$this->assetFileExists()) {
             if ($this->assetFileContents) {
                 return $this->assetFileContents;
             }
-            throw new \LogicException('Asset file "'.$this->getAssetFilePath().'" does not exist, unable to retrieve its contents');
+            throw new \LogicException(
+                'Asset file "' . $this->getAssetFilePath() . '" does not exist, unable to retrieve its contents'
+            );
         }
 
         $sAssetFilePath = $this->getAssetFilePath();
@@ -203,10 +213,14 @@ class AssetFile extends \Laminas\Stdlib\AbstractOptions
      * @return \AssetsBundle\AssetFile\AssetFile
      * @throws \InvalidArgumentException
      */
-    public function setAssetFileContents(string $sAssetFileContents, bool $bFileAppend = true) : \AssetsBundle\AssetFile\AssetFile
-    {
+    public function setAssetFileContents(
+        string $sAssetFileContents,
+        bool $bFileAppend = true
+    ): \AssetsBundle\AssetFile\AssetFile {
         if (!is_string($sAssetFileContents)) {
-            throw new \InvalidArgumentException('Asset file content expects string, "' . gettype($sAssetFileContents) . '" given');
+            throw new \InvalidArgumentException(
+                'Asset file content expects string, "' . gettype($sAssetFileContents) . '" given'
+            );
         }
 
         $sAssetFilePath = $this->getAssetFilePath();
@@ -223,7 +237,7 @@ class AssetFile extends \Laminas\Stdlib\AbstractOptions
             file_put_contents($sAssetFilePath, $sAssetFileContents);
             \Laminas\Stdlib\ErrorHandler::stop(true);
         }
-       
+
         // Update content last retrieved time
         $this->assetFileContentsLastRetrievedTime = time();
 
@@ -233,16 +247,17 @@ class AssetFile extends \Laminas\Stdlib\AbstractOptions
     /**
      * @return string
      */
-    public function getAssetFileExtension() : string
+    public function getAssetFileExtension(): string
     {
-        return $this->assetFileExtension ? : $this->assetFileExtension = strtolower(pathinfo($this->getAssetFilePath(), PATHINFO_EXTENSION));
+        return $this->assetFileExtension
+            ?: $this->assetFileExtension = strtolower(pathinfo($this->getAssetFilePath(), PATHINFO_EXTENSION));
     }
 
     /**
      * Retrieve asset file last modified timestamp
      * @return int|null
      */
-    public function getAssetFileLastModified() : ?int
+    public function getAssetFileLastModified(): ?int
     {
         $sAssetFilePath = $this->getAssetFilePath();
         if ($this->isAssetFilePathUrl()) {
@@ -268,7 +283,7 @@ class AssetFile extends \Laminas\Stdlib\AbstractOptions
         }
 
         if (!file_exists($sAssetFilePath)) {
-            throw new \LogicException('Asset file "'.$sAssetFilePath.'" does not exist');
+            throw new \LogicException('Asset file "' . $sAssetFilePath . '" does not exist');
         }
 
         \Laminas\Stdlib\ErrorHandler::start(\E_ALL);
@@ -281,22 +296,23 @@ class AssetFile extends \Laminas\Stdlib\AbstractOptions
      * Check if the asset file exists
      * @return bool
      */
-    public function assetFileExists() : bool
+    public function assetFileExists(): bool
     {
         // Remote file
         if ($this->isAssetFilePathUrl()) {
             // Retrieve headers & assert return is OK
-            return ($aHeaders = get_headers($sAssetFilePath = $this->getAssetFilePath(), 1)) && strstr($aHeaders[0], '200') !== false;
+            return ($aHeaders = get_headers($sAssetFilePath = $this->getAssetFilePath(), 1))
+                && strstr($aHeaders[0], '200') !== false;
         }
         return file_exists($this->getAssetFilePath());
     }
-    
+
     /**
      * Retrieve asset file size
      * @return int|null
      */
-    public function getAssetFileSize() : ?int
-    {         
+    public function getAssetFileSize(): ?int
+    {
         // Remote file
         if ($this->isAssetFilePathUrl()) {
             if (
@@ -317,7 +333,7 @@ class AssetFile extends \Laminas\Stdlib\AbstractOptions
             }
             return curl_getinfo($oCurlHandle, CURLINFO_CONTENT_LENGTH_DOWNLOAD) ? : null;
         }
-        
+
         // Local file
         \Laminas\Stdlib\ErrorHandler::start(\E_ALL);
         $iAssetFileSize = filesize($this->getAssetFilePath());
@@ -340,7 +356,6 @@ class AssetFile extends \Laminas\Stdlib\AbstractOptions
         }
 
         if ($bFileAExists && $bFileBExists) {
-
             // Then compare content
             $rFileHandleA = fopen($this->getAssetFilePath(), 'rb');
             $rFileHandleB = fopen($oAssetFile->getAssetFilePath(), 'rb');
@@ -387,10 +402,12 @@ class AssetFile extends \Laminas\Stdlib\AbstractOptions
      * @throws \InvalidArgumentException
      * @return bool
      */
-    public static function assetFileTypeExists(string $sAssetFileType) : bool
+    public static function assetFileTypeExists(string $sAssetFileType): bool
     {
         if (!is_string($sAssetFileType)) {
-            throw new \InvalidArgumentException('Asset file type expects string, "' . gettype($sAssetFileType) . '" given');
+            throw new \InvalidArgumentException(
+                'Asset file type expects string, "' . gettype($sAssetFileType) . '" given'
+            );
         }
 
         return in_array($sAssetFileType, self::ALL_ASSET_TYPES, true);
@@ -401,10 +418,12 @@ class AssetFile extends \Laminas\Stdlib\AbstractOptions
      * @throws \InvalidArgumentException
      * @return string
      */
-    public static function getAssetFileDefaultExtension(string $sAssetFileType) : string
+    public static function getAssetFileDefaultExtension(string $sAssetFileType): string
     {
         if (!is_string($sAssetFileType)) {
-            throw new \InvalidArgumentException('Asset file type expects string, "' . gettype($sAssetFileType) . '" given');
+            throw new \InvalidArgumentException(
+                'Asset file type expects string, "' . gettype($sAssetFileType) . '" given'
+            );
         }
 
         switch ($sAssetFileType) {
@@ -424,10 +443,12 @@ class AssetFile extends \Laminas\Stdlib\AbstractOptions
      * @return string
      *
      */
-    public static function getAssetFileCompiledExtension(string $sAssetFileType) : string
+    public static function getAssetFileCompiledExtension(string $sAssetFileType): string
     {
         if (!is_string($sAssetFileType)) {
-            throw new \InvalidArgumentException('Asset file type expects string, "' . gettype($sAssetFileType) . '" given');
+            throw new \InvalidArgumentException(
+                'Asset file type expects string, "' . gettype($sAssetFileType) . '" given'
+            );
         }
         switch ($sAssetFileType) {
             case self::ASSET_LESS:

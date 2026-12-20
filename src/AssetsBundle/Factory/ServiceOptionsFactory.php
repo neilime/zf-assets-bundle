@@ -4,7 +4,6 @@ namespace AssetsBundle\Factory;
 
 class ServiceOptionsFactory implements \Laminas\ServiceManager\Factory\FactoryInterface
 {
-
     /**
      * @see \Laminas\ServiceManager\Factory\FactoryInterface::__invoke()
      * @param \Psr\Container\ContainerInterface $oServiceLocator
@@ -13,8 +12,11 @@ class ServiceOptionsFactory implements \Laminas\ServiceManager\Factory\FactoryIn
      * @throws \UnexpectedValueException
      * @return \AssetsBundle\Service\ServiceOptions
      */
-    public function __invoke(\Psr\Container\ContainerInterface $oServiceLocator, $sRequestedName, ?array $aOptions = null)
-    {
+    public function __invoke(
+        \Psr\Container\ContainerInterface $oServiceLocator,
+        $sRequestedName,
+        ?array $aOptions = null
+    ) {
         $aConfiguration = $oServiceLocator->get('Config');
         if (!isset($aConfiguration['assets_bundle'])) {
             throw new \UnexpectedValueException('AssetsBundle configuration is undefined');
@@ -24,7 +26,11 @@ class ServiceOptionsFactory implements \Laminas\ServiceManager\Factory\FactoryIn
         if ($aOptions instanceof \Traversable) {
             $aOptions = \Laminas\Stdlib\ArrayUtils::iteratorToArray($aOptions);
         } elseif (!is_array($aOptions)) {
-            throw new \InvalidArgumentException('"assets_bundle" configuration expects an array or Traversable object; received "' . (is_object($aOptions) ? get_class($aOptions) : gettype($aOptions)) . '"');
+            throw new \InvalidArgumentException(
+                '"assets_bundle" configuration expects an array or Traversable object; received "'
+                    . (is_object($aOptions) ? get_class($aOptions) : gettype($aOptions))
+                    . '"'
+            );
         }
 
         //Define base URL of the application
@@ -43,7 +49,15 @@ class ServiceOptionsFactory implements \Laminas\ServiceManager\Factory\FactoryIn
             if ($aViewHelperPlugins instanceof \Traversable) {
                 $aViewHelperPlugins = \Laminas\Stdlib\ArrayUtils::iteratorToArray($aOptions);
             } elseif (!is_array($aViewHelperPlugins)) {
-                throw new \InvalidArgumentException('Assets bundle "filters" option expects an array or Traversable object; received "' . (is_object($aViewHelperPlugins) ? get_class($aViewHelperPlugins) : gettype($aViewHelperPlugins)) . '"');
+                throw new \InvalidArgumentException(
+                    'Assets bundle "filters" option expects an array or Traversable object; received "'
+                        . (
+                            is_object($aViewHelperPlugins)
+                                ? get_class($aViewHelperPlugins)
+                                : gettype($aViewHelperPlugins)
+                        )
+                        . '"'
+                );
             }
 
             $oViewHelperPluginManager = $oServiceLocator->get('ViewHelperManager');
@@ -58,13 +72,19 @@ class ServiceOptionsFactory implements \Laminas\ServiceManager\Factory\FactoryIn
                     } elseif (class_exists($oViewHelperPlugin)) {
                         $oViewHelperPlugin = new $oViewHelperPlugin();
                     } else {
-                        throw new \LogicException('View helper plugin "' . $oViewHelperPlugin . '" is not a registered service or an existing class');
+                        throw new \LogicException(
+                            'View helper plugin "'
+                                . $oViewHelperPlugin . '" is not a registered service or an existing class'
+                        );
                     }
 
                     if ($oViewHelperPlugin instanceof \Laminas\View\Helper\HelperInterface) {
                         $aViewHelperPlugins[$sAssetFileType] = $oViewHelperPlugin;
                     } else {
-                        throw new \LogicException('View helper plugin expects an instance of "\Laminas\View\Helper\HelperInterface", "' . get_class($oViewHelperPlugin) . '" given');
+                        throw new \LogicException(
+                            'View helper plugin expects an instance of "\Laminas\View\Helper\HelperInterface", "'
+                                . get_class($oViewHelperPlugin) . '" given'
+                        );
                     }
                 }
             }

@@ -10,11 +10,13 @@ if (! file_exists($sComposerAutoloadPath = __DIR__ . '/../vendor/autoload.php'))
     throw new \RuntimeException('Composer autoload file "' . $sComposerAutoloadPath . '" does not exist');
 }
 if (false === (include $sComposerAutoloadPath)) {
-    throw new \RuntimeException('An error occurred while including composer autoload file "' . $sComposerAutoloadPath . '"');
+    throw new \RuntimeException(
+        'An error occurred while including composer autoload file "' . $sComposerAutoloadPath . '"'
+    );
 }
 
-class Bootstrap {
-
+class Bootstrap
+{
     /**
      * @var \Laminas\ServiceManager\ServiceManager
      */
@@ -28,7 +30,8 @@ class Bootstrap {
     /**
      * Initialize bootstrap
      */
-    public static function init() {
+    public static function init()
+    {
         // Load the user-defined test configuration file, if it exists;
         $aTestConfig = include  __DIR__ . '/application.config.php';
         $aModulePaths = array();
@@ -39,7 +42,7 @@ class Bootstrap {
                 }
             }
         }
-        
+
 
         // Use ModuleManager to load this module and it's dependencies
         static::$config = \Laminas\Stdlib\ArrayUtils::merge(
@@ -47,7 +50,7 @@ class Bootstrap {
                 'module_listener_options' => array(
                     'module_paths' => $aModulePaths
                 ),
-            ), 
+            ),
             $aTestConfig
         );
 
@@ -61,22 +64,25 @@ class Bootstrap {
     /**
      * @return \Laminas\ServiceManager\ServiceManager
      */
-    public static function getServiceManager() {
+    public static function getServiceManager()
+    {
         return static::$serviceManager;
     }
 
-    
+
     /**
      * @return \Laminas\ServiceManager\ServiceManager
      */
-    public static function setServiceManager(\Laminas\ServiceManager\ServiceManager $oServiceManager) {
+    public static function setServiceManager(\Laminas\ServiceManager\ServiceManager $oServiceManager)
+    {
         static::$serviceManager = $oServiceManager;
     }
 
     /**
      * @return array
      */
-    public static function getConfig() {
+    public static function getConfig()
+    {
         return static::$config;
     }
 
@@ -85,7 +91,8 @@ class Bootstrap {
      * @param string $sPath
      * @return boolean|string
      */
-    protected static function findParentPath($sPath) {
+    protected static function findParentPath($sPath)
+    {
         $sCurrentDir = __DIR__;
         $sPreviousDir = '.';
         while (!is_dir($sPreviousDir . '/' . $sPath)) {
@@ -97,7 +104,6 @@ class Bootstrap {
         }
         return $sCurrentDir . '/' . $sPath;
     }
-
 }
 
 \AssetsBundleTest\Bootstrap::init();

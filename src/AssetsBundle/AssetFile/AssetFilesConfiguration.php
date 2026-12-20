@@ -4,7 +4,6 @@ namespace AssetsBundle\AssetFile;
 
 class AssetFilesConfiguration
 {
-
     /**
      * @var array
      */
@@ -15,9 +14,10 @@ class AssetFilesConfiguration
     /**
      * @return string
      */
-    public function getConfigurationKey() : string
+    public function getConfigurationKey(): string
     {
-        return $this->getOptions()->getModuleName() . '-' . $this->getOptions()->getControllerName() . '-' . $this->getOptions()->getActionName();
+        return $this->getOptions()->getModuleName()
+            . '-' . $this->getOptions()->getControllerName() . '-' . $this->getOptions()->getActionName();
     }
 
     /**
@@ -25,7 +25,7 @@ class AssetFilesConfiguration
      * @return array
      * @throws \InvalidArgumentException
      */
-    public function getAssetFiles($sAssetFileType = null) : array
+    public function getAssetFiles($sAssetFileType = null): array
     {
         if ($sAssetFileType && !\AssetsBundle\AssetFile\AssetFile::assetFileTypeExists($sAssetFileType)) {
             throw new \InvalidArgumentException('Asset file type "' . $sAssetFileType . '" is not valid');
@@ -67,8 +67,14 @@ class AssetFilesConfiguration
             if (isset($aModuleConfiguration[$sControllerName = $this->getOptions()->getControllerName()])) {
                 $aControllerConfiguration = $aModuleConfiguration[$sControllerName];
                 foreach (\AssetsBundle\AssetFile\AssetFile::ALL_ASSET_TYPES as $sAssetType) {
-                    if (!empty($aControllerConfiguration[$sAssetType]) && is_array($aControllerConfiguration[$sAssetType])) {
-                        $aAssets[$sAssetType] = array_merge($aAssets[$sAssetType], $aControllerConfiguration[$sAssetType]);
+                    if (
+                        !empty($aControllerConfiguration[$sAssetType])
+                        && is_array($aControllerConfiguration[$sAssetType])
+                    ) {
+                        $aAssets[$sAssetType] = array_merge(
+                            $aAssets[$sAssetType],
+                            $aControllerConfiguration[$sAssetType]
+                        );
                     }
                 }
 
@@ -76,8 +82,14 @@ class AssetFilesConfiguration
                 if (isset($aControllerConfiguration[$sActionName = $this->getOptions()->getActionName()])) {
                     $aActionConfiguration = $aControllerConfiguration[$sActionName];
                     foreach (\AssetsBundle\AssetFile\AssetFile::ALL_ASSET_TYPES as $sAssetType) {
-                        if (!empty($aActionConfiguration[$sAssetType]) && is_array($aActionConfiguration[$sAssetType])) {
-                            $aAssets[$sAssetType] = array_merge($aAssets[$sAssetType], $aActionConfiguration[$sAssetType]);
+                        if (
+                            !empty($aActionConfiguration[$sAssetType])
+                            && is_array($aActionConfiguration[$sAssetType])
+                        ) {
+                            $aAssets[$sAssetType] = array_merge(
+                                $aAssets[$sAssetType],
+                                $aActionConfiguration[$sAssetType]
+                            );
                         }
                     }
                 }
@@ -87,7 +99,11 @@ class AssetFilesConfiguration
         // bRetrieve asset files from configuration
         foreach ($aAssets as $sAssetFileTypeKey => $aAssetFiles) {
             foreach (array_unique($aAssetFiles) as $sAssetFilePath) {
-                $this->addAssetFileFromOptions(is_array($sAssetFilePath) ? array_merge(array('asset_file_type' => $sAssetFileTypeKey, $sAssetFilePath)) : array('asset_file_path' => $sAssetFilePath, 'asset_file_type' => $sAssetFileTypeKey));
+                $this->addAssetFileFromOptions(
+                    is_array($sAssetFilePath)
+                        ? array_merge(array('asset_file_type' => $sAssetFileTypeKey, $sAssetFilePath))
+                        : array('asset_file_path' => $sAssetFilePath, 'asset_file_type' => $sAssetFileTypeKey)
+                );
             }
         }
 
@@ -101,19 +117,22 @@ class AssetFilesConfiguration
      * @param \AssetsBundle\AssetFile\AssetFile $oAssetFile
      * @return \AssetsBundle\AssetFile\AssetFilesConfiguration
      */
-    public function addAssetFile(\AssetsBundle\AssetFile\AssetFile $oAssetFile) : \AssetsBundle\AssetFile\AssetFilesConfiguration
-    {
-        $this->assetFiles[$this->getConfigurationKey()][$oAssetFile->getAssetFileType()][$oAssetFile->getAssetFilePath()] = $oAssetFile;
+    public function addAssetFile(
+        \AssetsBundle\AssetFile\AssetFile $oAssetFile
+    ): \AssetsBundle\AssetFile\AssetFilesConfiguration {
+        $this->assetFiles[$this->getConfigurationKey()]
+            [$oAssetFile->getAssetFileType()]
+            [$oAssetFile->getAssetFilePath()] = $oAssetFile;
         return $this;
     }
 
-    
+
     /**
      * @param array $aAssetFileOptions
      * @return \AssetsBundle\AssetFile\AssetFilesConfiguration
      * @throws \InvalidArgumentException
      */
-    public function addAssetFileFromOptions(array $aAssetFileOptions) : \AssetsBundle\AssetFile\AssetFilesConfiguration
+    public function addAssetFileFromOptions(array $aAssetFileOptions): \AssetsBundle\AssetFile\AssetFilesConfiguration
     {
         if (empty($aAssetFileOptions['asset_file_type'])) {
             throw new \InvalidArgumentException('Asset file type is empty');
@@ -130,11 +149,14 @@ class AssetFilesConfiguration
         }
 
         if (!is_string($aAssetFileOptions['asset_file_path'])) {
-            throw new \InvalidArgumentException('Asset file path expects string, "' . gettype($aAssetFileOptions['asset_file_path']) . '" given');
+            throw new \InvalidArgumentException(
+                'Asset file path expects string, "' . gettype($aAssetFileOptions['asset_file_path']) . '" given'
+            );
         }
 
         // Retrieve asset file realpath
-        $sAssetRealPath = $this->getOptions()->getRealPath($aAssetFileOptions['asset_file_path'])? : $aAssetFileOptions['asset_file_path'];
+        $sAssetRealPath = $this->getOptions()->getRealPath($aAssetFileOptions['asset_file_path'])
+            ?: $aAssetFileOptions['asset_file_path'];
 
         return $this->getAssetFileFromFilePath($oAssetFile, $sAssetRealPath);
     }
@@ -144,16 +166,22 @@ class AssetFilesConfiguration
      * @param string $sAssetRealPath
      * @return \AssetsBundle\AssetFile\AssetFilesConfiguration
      */
-    public function getAssetFileFromFilePath(\AssetsBundle\AssetFile\AssetFile $oAssetFile, string $sAssetRealPath) : \AssetsBundle\AssetFile\AssetFilesConfiguration
-    {
+    public function getAssetFileFromFilePath(
+        \AssetsBundle\AssetFile\AssetFile $oAssetFile,
+        string $sAssetRealPath
+    ): \AssetsBundle\AssetFile\AssetFilesConfiguration {
         if (is_dir($sAssetRealPath)) {
-            foreach ($this->getAssetFilesPathFromDirectory($sAssetRealPath, $oAssetFile->getAssetFileType()) as $sChildAssetRealPath) {
+            foreach (
+                $this->getAssetFilesPathFromDirectory(
+                    $sAssetRealPath,
+                    $oAssetFile->getAssetFileType()
+                ) as $sChildAssetRealPath
+            ) {
                 $this->getAssetFileFromFilePath($oAssetFile, $sChildAssetRealPath);
             }
             return $this;
-        }
-        // Handle path with wildcard
-        elseif (strpos($sAssetRealPath, '*') !== false) {
+        } elseif (strpos($sAssetRealPath, '*') !== false) {
+            // Handle path with wildcard
             $oGlobIterator = new \GlobIterator($sAssetRealPath);
             foreach ($oGlobIterator as $oItem) {
                 $this->getAssetFileFromFilePath($oAssetFile, $oItem->getRealPath());
@@ -173,7 +201,7 @@ class AssetFilesConfiguration
      * @throws \InvalidArgumentException
      * @return array
      */
-    protected function getAssetFilesPathFromDirectory(string $sDirPath, string $sAssetType) : array
+    protected function getAssetFilesPathFromDirectory(string $sDirPath, string $sAssetType): array
     {
         if (!is_string($sDirPath) || !($sDirPath = $this->getOptions()->getRealPath($sDirPath)) && !is_dir($sDirPath)) {
             throw new \InvalidArgumentException('Directory not found : ' . $sDirPath);
@@ -195,12 +223,18 @@ class AssetFilesConfiguration
 
         foreach ($oDirIterator as $oFile) {
             if ($oFile->isFile()) {
-                if (in_array(strtolower(pathinfo($oFile->getFilename(), PATHINFO_EXTENSION)), $aExpectedExtensions, true)) {
+                if (
+                    in_array(
+                        strtolower(pathinfo($oFile->getFilename(), PATHINFO_EXTENSION)),
+                        $aExpectedExtensions,
+                        true
+                    )
+                ) {
                     $aAssets[] = $oFile->getPathname();
                 }
             } elseif ($oFile->isDir() && !$oFile->isDot() && $bRecursiveSearch) {
                 $aAssets = array_merge(
-                        $aAssets,
+                    $aAssets,
                     $this->getAssetFilesPathFromDirectory($oFile->getPathname(), $sAssetType)
                 );
             }
@@ -215,7 +249,7 @@ class AssetFilesConfiguration
      * @throws \InvalidArgumentException
      * @return string
      */
-    public function getAssetRelativePath(string $sAssetPath) : string
+    public function getAssetRelativePath(string $sAssetPath): string
     {
         if (!($sAssetRealPath = $this->getOptions()->getRealPath($sAssetPath))) {
             throw new \InvalidArgumentException('File "' . $sAssetPath . '" does not exist');
@@ -224,19 +258,19 @@ class AssetFilesConfiguration
         // If asset is already a cache file
         $sCachePath = $this->getOptions()->getCachePath();
         return strpos($sAssetRealPath, $sCachePath) !== false ? str_ireplace(
-                        array($sCachePath, '.less'),
+            array($sCachePath, '.less'),
             array('', '.css'),
             $sAssetRealPath
-                ) : (
+        ) : (
                 $this->getOptions()->hasAssetsPath() ? str_ireplace(
-                                array($this->getOptions()->getAssetsPath(), getcwd(), DIRECTORY_SEPARATOR),
+                    array($this->getOptions()->getAssetsPath(), getcwd(), DIRECTORY_SEPARATOR),
                     array('', '', '_'),
                     $sAssetRealPath
-                        ) : str_ireplace(
-                                array(getcwd(), DIRECTORY_SEPARATOR),
-                            array('', '_'),
-                            $sAssetRealPath
-                        )
+                ) : str_ireplace(
+                    array(getcwd(), DIRECTORY_SEPARATOR),
+                    array('', '_'),
+                    $sAssetRealPath
+                )
                 );
     }
 
@@ -248,7 +282,7 @@ class AssetFilesConfiguration
      * @throws \RuntimeException
      * @throws \LogicException
      */
-    public function assetsConfigurationHasChanged(?array $aAssetsType = null) : bool
+    public function assetsConfigurationHasChanged(?array $aAssetsType = null): bool
     {
         $aAssetsType = $aAssetsType ? array_unique($aAssetsType) : \AssetsBundle\AssetFile\AssetFile::ALL_ASSET_TYPES;
 
@@ -295,9 +329,11 @@ class AssetFilesConfiguration
      *
      * @return string
      */
-    public function getConfigurationFilePath() : string
+    public function getConfigurationFilePath(): string
     {
-        return $this->getOptions()->getProcessedDirPath() . DIRECTORY_SEPARATOR . 'config' . DIRECTORY_SEPARATOR . $this->getOptions()->getCacheFileName() . '.conf';
+        return $this->getOptions()->getProcessedDirPath()
+            . DIRECTORY_SEPARATOR . 'config' . DIRECTORY_SEPARATOR . $this->getOptions()->getCacheFileName()
+            . '.conf';
     }
 
     /**
@@ -305,7 +341,7 @@ class AssetFilesConfiguration
      *
      * @return \AssetsBundle\AssetFile\AssetFilesConfiguration
      */
-    public function saveAssetFilesConfiguration() : \AssetsBundle\AssetFile\AssetFilesConfiguration
+    public function saveAssetFilesConfiguration(): \AssetsBundle\AssetFile\AssetFilesConfiguration
     {
 
         // Retrieve configuration file path
@@ -313,14 +349,20 @@ class AssetFilesConfiguration
         $bFileExists = file_exists($sConfigurationFilePath);
 
         // Create dir if needed
-        if (!($bFileExists = file_exists($sConfigurationFilePath)) && !is_dir($sConfigurationFileDirPath = dirname($sConfigurationFilePath))) {
+        if (
+            !($bFileExists = file_exists($sConfigurationFilePath))
+            && !is_dir($sConfigurationFileDirPath = dirname($sConfigurationFilePath))
+        ) {
             \Laminas\Stdlib\ErrorHandler::start(\E_ALL);
             mkdir($sConfigurationFileDirPath, $this->getOptions()->getDirectoriesPermissions());
             \Laminas\Stdlib\ErrorHandler::stop(true);
         }
 
         \Laminas\Stdlib\ErrorHandler::start(\E_ALL);
-        file_put_contents($sConfigurationFilePath, '<?php' . PHP_EOL . 'return ' . var_export($this->getOptions()->getAssets(), 1) . ';');
+        file_put_contents(
+            $sConfigurationFilePath,
+            '<?php' . PHP_EOL . 'return ' . var_export($this->getOptions()->getAssets(), 1) . ';'
+        );
         \Laminas\Stdlib\ErrorHandler::stop(true);
         if (!$bFileExists) {
             \Laminas\Stdlib\ErrorHandler::start(\E_ALL);
@@ -334,8 +376,9 @@ class AssetFilesConfiguration
      * @param \AssetsBundle\Service\ServiceOptions $oOptions
      * @return \AssetsBundle\AssetFile\AssetFilesConfiguration
      */
-    public function setOptions(\AssetsBundle\Service\ServiceOptions $oOptions) : \AssetsBundle\AssetFile\AssetFilesConfiguration
-    {
+    public function setOptions(
+        \AssetsBundle\Service\ServiceOptions $oOptions
+    ): \AssetsBundle\AssetFile\AssetFilesConfiguration {
         $this->options = $oOptions;
         return $this;
     }
@@ -345,17 +388,17 @@ class AssetFilesConfiguration
      * @return \AssetsBundle\Service\ServiceOptions
      * @throws \LogicException
      */
-    public function getOptions() : \AssetsBundle\Service\ServiceOptions
+    public function getOptions(): \AssetsBundle\Service\ServiceOptions
     {
         if ($this->options instanceof \AssetsBundle\Service\ServiceOptions) {
             return $this->options;
         }
         throw new \LogicException(
-            'Property "options" expects an instance of "\AssetsBundle\Service\ServiceOptions", "'.(
+            'Property "options" expects an instance of "\AssetsBundle\Service\ServiceOptions", "' . (
                 is_object($this->options)
                 ? get_class($this->options)
                 : gettype($this->options)
-            ).'" defined'
+            ) . '" defined'
         );
     }
 }

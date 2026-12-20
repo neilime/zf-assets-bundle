@@ -2,9 +2,8 @@
 
 namespace AssetsBundle\AssetFile\AssetFileFilter\ImageAssetFileFilter;
 
-class JpegAssetFileFilter extends \AssetsBundle\AssetFile\AssetFileFilter\ImageAssetFileFilter\AbstractImageAssetFileFilter
+class JpegAssetFileFilter extends AbstractImageAssetFileFilter
 {
-
     /**
      * @var string
      */
@@ -21,12 +20,15 @@ class JpegAssetFileFilter extends \AssetsBundle\AssetFile\AssetFileFilter\ImageA
      * @throws \InvalidArgumentException
      * @return \AssetsBundle\AssetFile\AssetFileFilter\ImageAssetFileFilter\JpegAssetFileFilter
      */
-    public function setImageQuality(int $iImageQuality) : \AssetsBundle\AssetFile\AssetFileFilter\ImageAssetFileFilter\JpegAssetFileFilter
-    {
+    public function setImageQuality(
+        int $iImageQuality
+    ): \AssetsBundle\AssetFile\AssetFileFilter\ImageAssetFileFilter\JpegAssetFileFilter {
         if (!is_int($iImageQuality) || $iImageQuality < 0 || $iImageQuality > 100) {
             throw new \InvalidArgumentException(sprintf(
-                    '$iImageQuality expects int from 0 to 100 "%s" given',
-                is_scalar($iImageQuality) ? $iImageQuality : (is_object($iImageQuality) ? get_class($iImageQuality) : gettype($iImageQuality))
+                '$iImageQuality expects int from 0 to 100 "%s" given',
+                is_scalar($iImageQuality)
+                    ? $iImageQuality
+                    : (is_object($iImageQuality) ? get_class($iImageQuality) : gettype($iImageQuality))
             ));
         }
         $this->imageQuality = (int) $iImageQuality;
@@ -36,7 +38,7 @@ class JpegAssetFileFilter extends \AssetsBundle\AssetFile\AssetFileFilter\ImageA
     /**
      * @return int
      */
-    public function getImageQuality() : int
+    public function getImageQuality(): int
     {
         return $this->imageQuality;
     }
@@ -46,7 +48,7 @@ class JpegAssetFileFilter extends \AssetsBundle\AssetFile\AssetFileFilter\ImageA
      * @return string
      * @throws \InvalidArgumentException
      */
-    public function optimizeImage(\GdImage $rImage) : string
+    public function optimizeImage(\GdImage $rImage): string
     {
         ob_start();
         imagejpeg($rImage, null, $this->getImageQuality());
