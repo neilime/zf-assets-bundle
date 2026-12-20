@@ -14,11 +14,21 @@ command. To inspect coverage locally, enable Xdebug coverage or PCOV and run
 `composer test -- --coverage-text`. Tests use local fixtures and clean up their
 generated asset directories.
 
-GitHub CI uses the shared HoverKraft PHP workflow. It discovers PHP versions
-from Composer, validates syntax and package metadata, runs PHPUnit and checks a
-source archive in an isolated Composer consumer. Dependabot maintains Composer
-dependencies and GitHub Actions. Pull request titles use Conventional Commits;
-only prose body and footer line lengths are exempted in the root configuration.
+## Continuous integration
+
+[Main CI](../../.github/workflows/main-ci.yml) runs on pushes to `master` and
+manual dispatches. [Pull request CI](../../.github/workflows/pull-request-ci.yml)
+runs on pull requests and merge groups. Both entry points and release validation
+call the [shared workflow](../../.github/workflows/__shared-ci.yml).
+
+Add jobs to [CI checks](../../.github/workflows/__checks.yml). The PHP workflow
+discovers PHP versions from Composer, validates syntax and package metadata,
+runs PHPUnit and installs a source archive in an isolated Composer consumer.
+The shared workflow publishes one report even when checks fail. The final
+CI check requires both the checks and report publication to succeed.
+
+Dependabot maintains Composer dependencies and GitHub Actions. Pull request
+titles use Conventional Commits.
 
 ## Releases
 
