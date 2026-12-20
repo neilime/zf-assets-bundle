@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<ruleset name="AssetsBundle">
+    <rule ref="PSR12"/>
+    <!-- These are PHPUnit inputs and expected output, including embedded PHP assets. -->
+    <exclude-pattern>*/tests/_files/assets/*</exclude-pattern>
+    <exclude-pattern>*/tests/_files/expected/*</exclude-pattern>
+</ruleset>

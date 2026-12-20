@@ -1,6 +1,11 @@
 {
     "files": {
-        "includes": ["**", "!!tests/_files/assets", "!!tests/_files/expected"]
+        "includes": [
+            "**",
+            "!!vendor",
+            "!!tests/_files/assets",
+            "!!tests/_files/expected"
+        ]
     },
     "json": {
         "formatter": {

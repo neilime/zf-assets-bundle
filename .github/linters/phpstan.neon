@@ -1,0 +1,6 @@
+parameters:
+    level: 1
+    excludePaths:
+        analyse:
+            - ../../tests/_files/assets
+            - ../../tests/_files/expected
