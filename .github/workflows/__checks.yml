@@ -20,13 +20,8 @@ jobs:
       security-events: write
       statuses: write
     with:
-      # PHP CI installs Composer dependencies and runs lint on the supported PHP version.
-      linter-env: |-
-        VALIDATE_PHP_BUILTIN=false
-        VALIDATE_PHP_PHPCS=false
-        VALIDATE_PHP_PHPSTAN=false
-        VALIDATE_PHP_PSALM=false
-        FILTER_REGEX_EXCLUDE=(^|/)tests/_files/(assets|expected)/
+      # A fixture-only diff can leave the PHP analyzers with no files to check.
+      lint-all: true
 
   php:
     uses: hoverkraft-tech/ci-github-php/.github/workflows/continuous-integration.yml@5dd5263d33a291efc84282e9d259ea1327bb6e06 # PR #34 (unreleased)
@@ -35,4 +30,7 @@ jobs:
       contents: read
     with:
       extensions: mbstring, dom, xml, xmlwriter, curl, zip, intl, gd
-      package: "true"
+      package: |
+        {
+          "tests": "php \"$GITHUB_WORKSPACE/tests/check-package.php\""
+        }

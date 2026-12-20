@@ -1,0 +1,3 @@
+[codespell]
+check-hidden =
+skip = package-lock.json,*/package-lock.json,*.log,.git,*/tests/_files/assets/*,*/tests/_files/expected/*

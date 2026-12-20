@@ -1,0 +1,7 @@
+<?php
+
+// Super-Linter lacks ext-gd. PHP CI uses GD to exercise the image filters.
+final class GdImage
+{
+    private function __construct() {}
+}

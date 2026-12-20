@@ -76,6 +76,9 @@
         ]
     },
     "config": {
+        "platform": {
+            "php": "8.4.0"
+        },
         "sort-packages": true
     },
     "extra": {

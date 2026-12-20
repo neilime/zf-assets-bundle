@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<psalm xmlns="https://getpsalm.org/schema/config" phpVersion="8.4" errorLevel="8">
+    <projectFiles>
+        <file name="../../Module.php"/>
+        <directory name="../../src"/>
+        <directory name="../../config"/>
+        <directory name="../../tests"/>
+        <ignoreFiles>
+            <directory name="../../tests/_files/assets"/>
+            <directory name="../../tests/_files/expected"/>
+        </ignoreFiles>
+    </projectFiles>
+    <stubs>
+        <file name="gd.phpstub"/>
+    </stubs>
+</psalm>

@@ -28,12 +28,6 @@ jobs:
       security-events: write
     with:
       job-results: ${{ needs.checks.outputs.job-results || toJSON(needs) }}
-      lint-reporters: |
-        annotations
-        comment
-      test-results-reporters: |
-        annotations
-        comment
 
   complete:
     name: CI complete
