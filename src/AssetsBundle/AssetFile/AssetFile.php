@@ -135,7 +135,7 @@ class AssetFile extends \Laminas\Stdlib\AbstractOptions
         $aMetaData = stream_get_meta_data($oFileHandle);
         \Laminas\Stdlib\ErrorHandler::stop(true);
         if (empty($aMetaData['uri'])) {
-            throw new \InvalidArgumentException('Unable to retreive uri metadata from file "' . $sFilteredAssetFilePath . '"');
+            throw new \InvalidArgumentException('Unable to retrieve URI metadata from file "' . $sFilteredAssetFilePath . '"');
         }
         $this->assetFilePath = $aMetaData['uri'];
 

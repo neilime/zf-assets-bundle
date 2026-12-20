@@ -50,7 +50,7 @@ abstract class AbstractAssetFileFilter extends \Laminas\Stdlib\AbstractOptions i
                 \Laminas\Stdlib\ErrorHandler::stop(true);
             }
         } catch (\Throwable $oException) {
-            throw new \RuntimeException('An error occured while running filter "'.$this->getAssetFileFilterName().'" on file\'s content "'.$oAssetFile->getAssetFilePath().'"', $oException->getCode(), $oException);
+            throw new \RuntimeException('An error occurred while running filter "'.$this->getAssetFileFilterName().'" on file\'s content "'.$oAssetFile->getAssetFilePath().'"', $oException->getCode(), $oException);
         } finally {
             set_time_limit((int) $iMaxExecutionTime);
         }

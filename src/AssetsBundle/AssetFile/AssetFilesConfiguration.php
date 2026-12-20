@@ -21,7 +21,7 @@ class AssetFilesConfiguration
     }
 
     /**
-     * @param string $sAssetFileType : (optionnal)
+     * @param string $sAssetFileType : (optional)
      * @return array
      * @throws \InvalidArgumentException
      */

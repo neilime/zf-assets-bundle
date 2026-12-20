@@ -150,15 +150,15 @@ class AssetFilesCacheManager
         if (!is_dir($sCacheFileDirPath)) {
             \Laminas\Stdlib\ErrorHandler::start(\E_ALL);
             if (!mkdir($sCacheFileDirPath, $this->getOptions()->getDirectoriesPermissions(), true)) {
-                throw new \RuntimeException('Error occured while creating directory "' . $sCacheFileDirPath . '"');
+                throw new \RuntimeException('Error occurred while creating directory "' . $sCacheFileDirPath . '"');
             }
             if ($oException = \Laminas\Stdlib\ErrorHandler::stop()) {
-                throw new \RuntimeException('Error occured while creating directory "' . $sCacheFileDirPath . '"', $oException->getCode(), $oException);
+                throw new \RuntimeException('Error occurred while creating directory "' . $sCacheFileDirPath . '"', $oException->getCode(), $oException);
             }
         } elseif (!is_writable($sCacheFileDirPath)) {
             \Laminas\Stdlib\ErrorHandler::start(\E_ALL);
             if (!chmod($sCacheFileDirPath, $this->getOptions()->getDirectoriesPermissions())) {
-                throw new \RuntimeException('Error occured while changing mode on directory "' . $sCacheFileDirPath . '"');
+                throw new \RuntimeException('Error occurred while changing mode on directory "' . $sCacheFileDirPath . '"');
             }
             \Laminas\Stdlib\ErrorHandler::stop(true);
         }

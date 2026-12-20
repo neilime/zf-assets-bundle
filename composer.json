@@ -60,9 +60,7 @@
         "psr-4": {
             "AssetsBundle\\": "src/AssetsBundle"
         },
-        "classmap": [
-            "Module.php"
-        ]
+        "classmap": ["Module.php"]
     },
     "autoload-dev": {
         "psr-4": {
