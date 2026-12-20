@@ -53,7 +53,7 @@ class AssetFileFiltersManager extends \Laminas\ServiceManager\AbstractPluginMana
             $this->validate($oAssetFileFilter);
             $oAssetFileFilter->setOptions($this->getOptions());
         }
-        parent::setService($sName, $oAssetFileFilter, $bShared);
+        parent::setService($sName, $oAssetFileFilter);
         return $this;
     }
 

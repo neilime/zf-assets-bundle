@@ -2,6 +2,10 @@
 
 namespace AssetsBundleTest\Factory;
 
+use AssetsBundle\AssetFile\AssetFileFilter\StyleAssetFileFilter\CssAssetFileFilter;
+use AssetsBundle\Service\ServiceOptions;
+use Laminas\ServiceManager\ServiceManager;
+
 class ServiceFactoryTest extends \PHPUnit\Framework\TestCase
 {
     /**
@@ -24,6 +28,35 @@ class ServiceFactoryTest extends \PHPUnit\Framework\TestCase
         $this->requestTimeFloat = $_SERVER['REQUEST_TIME_FLOAT'];
         $this->serviceFactory = new \AssetsBundle\Factory\ServiceFactory();
         $this->configuration = \AssetsBundleTest\Bootstrap::getServiceManager()->get('Config');
+    }
+
+    public function testFilterInstanceIsRegisteredUnderItsNameAndAlias(): void
+    {
+        $filter = new CssAssetFileFilter();
+        $container = $this->containerWithFilters(['styles' => $filter]);
+
+        $service = ($this->serviceFactory)($container, 'AssetsBundleService');
+        $filters = $service->getAssetFilesManager()->getAssetFileFiltersManager();
+
+        self::assertSame($filter, $filters->get('css'));
+        self::assertSame($filter, $filters->get('styles'));
+    }
+
+    public function testMissingFilterNameCannotReuseThePreviousFilter(): void
+    {
+        $container = $this->containerWithFilters(['css' => CssAssetFileFilter::class, 'js' => []]);
+
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('filter_name');
+        ($this->serviceFactory)($container, 'AssetsBundleService');
+    }
+
+    private function containerWithFilters(array $filters): ServiceManager
+    {
+        return new ServiceManager(['services' => [
+            'Config' => ['assets_bundle' => ['filters' => $filters]],
+            'AssetsBundleServiceOptions' => new ServiceOptions(),
+        ]]);
     }
 
     public function testCreateServiceWithoutBaseUrl()

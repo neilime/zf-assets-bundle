@@ -20,6 +20,14 @@ class ServiceOptionsTest extends \PHPUnit\Framework\TestCase
         $this->serviceOptions = new \AssetsBundle\Service\ServiceOptions();
     }
 
+    public function testUnsupportedAssetTypeCannotResolveAViewHelper(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('unsupported');
+
+        $this->serviceOptions->getViewHelperPluginForAssetFileType('unsupported');
+    }
+
     public function testIsProductionUndefined()
     {
         $this->expectException(\LogicException::class);
