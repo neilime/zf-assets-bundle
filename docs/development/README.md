@@ -21,11 +21,13 @@ manual dispatches. [Pull request CI](../../.github/workflows/pull-request-ci.yml
 runs on pull requests and merge groups. Both entry points and release validation
 call the [shared workflow](../../.github/workflows/__shared-ci.yml).
 
-Add jobs to [CI checks](../../.github/workflows/__checks.yml). The PHP workflow
-discovers PHP versions from Composer, validates syntax and package metadata,
+Add jobs to [CI checks](../../.github/workflows/__checks.yml). Repository
+quality checks run Super-Linter, CodeQL for GitHub Actions and action pinning.
+PHP CI selects the runtime from Composer, validates syntax and package metadata,
 runs PHPUnit and installs a source archive in an isolated Composer consumer.
-The shared workflow publishes one report even when checks fail. The final
-CI check requires both the checks and report publication to succeed.
+PHPUnit exercises the bundled asset fixtures and expected output files directly.
+The shared workflow publishes one report even when checks fail. The final CI
+check requires both the checks and report publication to succeed.
 
 Dependabot maintains Composer dependencies and GitHub Actions. Pull request
 titles use Conventional Commits.

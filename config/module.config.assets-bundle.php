@@ -2,7 +2,7 @@
 
 // Assets Bundle module config
 return array(
-    'production' => true, // Application environment (Developpement => false)
+    'production' => true, // Application environment (Development => false)
     'lastModifiedTime' => null, // Arbitrary last modified time in production
     'cachePath' => '@zfRootPath/public/cache', // Cache directory absolute path
     'assetsPath' => '@zfRootPath/public', // Assets directory absolute path (allows you to define relative path for assets config)

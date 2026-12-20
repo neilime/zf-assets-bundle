@@ -1,0 +1,11 @@
+{
+    "files": {
+        "includes": ["**", "!!tests/_files/assets", "!!tests/_files/expected"]
+    },
+    "json": {
+        "formatter": {
+            "indentStyle": "space",
+            "indentWidth": 4
+        }
+    }
+}

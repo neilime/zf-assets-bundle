@@ -1,0 +1,6 @@
+{
+    "threshold": 5,
+    "minTokens": 100,
+    "minLines": 10,
+    "ignore": ["**/tests/_files/assets/**", "**/tests/_files/expected/**"]
+}

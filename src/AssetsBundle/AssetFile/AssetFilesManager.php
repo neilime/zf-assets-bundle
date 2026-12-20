@@ -428,7 +428,7 @@ class AssetFilesManager
         } // Remote relative url
         elseif ($oAssetFile->isAssetFilePathUrl()) {
             return str_replace($aMatches[1], $sFirstChar . dirname($oAssetFile->getAssetFilePath()) . '/' . ltrim($sUrl, '/') . $sFirstChar, $aMatches[0]);
-        } // Url is not an exising file
+        } // URL is not an existing file
         else {
             throw new \LogicException('Url file "' . $sUrl . '" does not exist even relative with "' . $oAssetFile->getAssetFilePath() . '"');
         }

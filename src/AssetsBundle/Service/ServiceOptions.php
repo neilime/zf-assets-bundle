@@ -10,7 +10,7 @@ class ServiceOptions extends \Laminas\Stdlib\AbstractOptions
     const NO_CONTROLLER = 'no_controller';
 
     /**
-     * Application environment (Developpement => false)
+     * Application environment (Development => false)
      * @var boolean
      */
     protected $production;
@@ -708,7 +708,7 @@ class ServiceOptions extends \Laminas\Stdlib\AbstractOptions
         if (isset($this->resolvedPaths[$sResolvedPathsKey])) {
             return $this->resolvedPaths[$sResolvedPathsKey];
         }
-        // If path is "/", assets path is prefered
+        // If path is "/", assets path is preferred
         if ($sPathToResolve === DIRECTORY_SEPARATOR && $this->hasAssetsPath()) {
             return $this->resolvedPaths[$sResolvedPathsKey] = $this->getAssetsPath();
         }

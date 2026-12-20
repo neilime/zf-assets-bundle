@@ -57,7 +57,7 @@ class JsCustomStrategyTest extends \PHPUnit\Framework\TestCase
     {
         $this->expectException(\UnexpectedValueException::class);
 
-        // Reset server datas
+        // Reset server data
         $_SESSION = array();
         $_GET = array();
         $_POST = array();
