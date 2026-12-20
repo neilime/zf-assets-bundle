@@ -24,8 +24,9 @@ runs on pull requests and merge groups. Both entry points and release validation
 call the [shared workflow](../../.github/workflows/__shared-ci.yml).
 
 Add jobs to [CI checks](../../.github/workflows/__checks.yml). Super-Linter
-checks the full tree, including test code, alongside CodeQL for GitHub Actions
-and action pinning. Configure individual tools in
+checks changed files on pull requests and the full tree on other events.
+Repository checks also run CodeQL for GitHub Actions and verify action pins.
+Configure individual tools in
 [.github/linters](../../.github/linters) and [biome.json](../../biome.json).
 Keep bundled assets and expected output under `tests/_files/` unchanged.
 PHPUnit compares these fixtures directly.
