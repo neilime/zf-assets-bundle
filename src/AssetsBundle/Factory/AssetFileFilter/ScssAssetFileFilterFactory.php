@@ -10,6 +10,7 @@ class ScssAssetFileFilterFactory implements \Laminas\ServiceManager\Factory\Fact
      * @param array $aOptions
      * @return \AssetsBundle\AssetFile\AssetFileFilter\StyleAssetFileFilter\ScssAssetFileFilter
      */
+    #[\Override]
     public function __invoke(
         \Psr\Container\ContainerInterface $oServiceLocator,
         $sRequestedName,

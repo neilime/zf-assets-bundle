@@ -2,6 +2,9 @@
 
 namespace AssetsBundle\AssetFile;
 
+use AssetsBundle\AssetFile\AssetFileFilter\AssetFileFilterInterface;
+
+/** @extends \Laminas\ServiceManager\AbstractPluginManager<AssetFileFilterInterface> */
 class AssetFileFiltersManager extends \Laminas\ServiceManager\AbstractPluginManager
 {
     /**
@@ -27,6 +30,7 @@ class AssetFileFiltersManager extends \Laminas\ServiceManager\AbstractPluginMana
      * @param mixed $oAssetsFilter
      * @throws \RuntimeException
      */
+    #[\Override]
     public function validate($oAssetFileFilter)
     {
         if ($oAssetFileFilter instanceof \AssetsBundle\AssetFile\AssetFileFilter\AssetFileFilterInterface) {
@@ -47,6 +51,7 @@ class AssetFileFiltersManager extends \Laminas\ServiceManager\AbstractPluginMana
      * @param bool $bShared
      * @return \AssetsBundle\AssetFile\AssetFileFiltersManager
      */
+    #[\Override]
     public function setService($sName, $oAssetFileFilter, $bShared = true)
     {
         if ($oAssetFileFilter) {

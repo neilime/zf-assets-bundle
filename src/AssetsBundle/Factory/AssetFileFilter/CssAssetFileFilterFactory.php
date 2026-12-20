@@ -8,8 +8,9 @@ class CssAssetFileFilterFactory implements \Laminas\ServiceManager\Factory\Facto
      * @param \Psr\Container\ContainerInterface $oServiceLocator
      * @param string $sRequestedName
      * @param array $aOptions
-     * @return \AssetsBundle\AssetFile\AssetFileFilter\CssAssetFileFilter
+     * @return \AssetsBundle\AssetFile\AssetFileFilter\StyleAssetFileFilter\CssAssetFileFilter
      */
+    #[\Override]
     public function __invoke(
         \Psr\Container\ContainerInterface $oServiceLocator,
         $sRequestedName,

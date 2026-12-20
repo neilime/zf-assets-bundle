@@ -2,6 +2,7 @@
 
 namespace AssetsBundle\AssetFile\AssetFileFilter;
 
+/** @extends \Laminas\Stdlib\ParameterObjectInterface<string, mixed> */
 interface AssetFileFilterInterface extends \Laminas\Stdlib\ParameterObjectInterface
 {
     /**

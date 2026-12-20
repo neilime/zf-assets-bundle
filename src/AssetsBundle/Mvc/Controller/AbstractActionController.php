@@ -14,6 +14,7 @@ abstract class AbstractActionController extends \Laminas\Mvc\Controller\Abstract
      * @return mixed
      * @throws \LogicException
      */
+    #[\Override]
     public function onDispatch(\Laminas\Mvc\MvcEvent $oEvent)
     {
         $oReturn = parent::onDispatch($oEvent);

@@ -10,6 +10,7 @@ class JShrinkAssetFileFilter extends \AssetsBundle\AssetFile\AssetFileFilter\JsA
      * @return string
      * @throws \LogicException
      */
+    #[\Override]
     protected function filterContent(string $sContent, string $sFilePath): string
     {
         if (!class_exists('JShrink\Minifier')) {

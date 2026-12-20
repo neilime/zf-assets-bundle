@@ -19,6 +19,7 @@ class LessphpAssetFileFilter extends \AssetsBundle\AssetFile\AssetFileFilter\Abs
      * @param string $sFilePath
      * @return string
      */
+    #[\Override]
     protected function filterContent(string $sContent, string $sFilePath): string
     {
         // Prevents undefined $_SERVER['DOCUMENT_ROOT']

@@ -9,6 +9,7 @@ class JsCustomRendererFactory implements \Laminas\ServiceManager\Factory\Factory
      * @param \Psr\Container\ContainerInterface $oServiceLocator
      * @return \AssetsBundle\View\Renderer\JsCustomRenderer
      */
+    #[\Override]
     public function __invoke(
         \Psr\Container\ContainerInterface $oServiceLocator,
         $sRequestedName,

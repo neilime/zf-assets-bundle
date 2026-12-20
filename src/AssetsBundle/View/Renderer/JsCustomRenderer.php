@@ -10,8 +10,9 @@ class JsCustomRenderer implements \Laminas\View\Renderer\RendererInterface
     protected $resolver;
 
     /**
-     * @return \AssetsBundle\View\Renderer\JsRenderer
+     * @return $this
      */
+    #[\Override]
     public function getEngine()
     {
         return $this;
@@ -20,8 +21,9 @@ class JsCustomRenderer implements \Laminas\View\Renderer\RendererInterface
     /**
      * Set the resolver used to map a template name to a resource the renderer may consume.
      * @param \Laminas\View\Resolver\ResolverInterface $oResolver
-     * @return \AssetsBundle\View\Renderer\JsRenderer
+     * @return $this
      */
+    #[\Override]
     public function setResolver(\Laminas\View\Resolver\ResolverInterface $oResolver)
     {
         $this->resolver = $oResolver;
@@ -30,12 +32,13 @@ class JsCustomRenderer implements \Laminas\View\Renderer\RendererInterface
 
     /**
      * Renders js files contents
-     * @param \AssetsBundle\View\Renderer\ViewModel $oViewModel
+     * @param \Laminas\View\Model\ViewModel $oViewModel
      * @param null|array|\ArrayAccess $aValues
      * @return string
      * @throws \InvalidArgumentException
      * @throws \LogicException
      */
+    #[\Override]
     public function render($oViewModel, $aValues = null)
     {
         if (!($oViewModel instanceof \Laminas\View\Model\ViewModel)) {

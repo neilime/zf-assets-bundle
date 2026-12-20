@@ -10,6 +10,7 @@ class JShrinkAssetFileFilterFactory implements \Laminas\ServiceManager\Factory\F
      * @param array $aOptions
      * @return \AssetsBundle\AssetFile\AssetFileFilter\JsAssetFileFilter\JShrinkAssetFileFilter
      */
+    #[\Override]
     public function __invoke(
         \Psr\Container\ContainerInterface $oServiceLocator,
         $sRequestedName,

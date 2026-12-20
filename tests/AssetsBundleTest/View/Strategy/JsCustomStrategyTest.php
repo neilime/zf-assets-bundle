@@ -12,6 +12,7 @@ class JsCustomStrategyTest extends \PHPUnit\Framework\TestCase
     /**
      * @see PHPUnit\Framework\TestCase::setUp()
      */
+    #[\Override]
     protected function setUp(): void
     {
         // Empty cache and processed directories
@@ -30,7 +31,6 @@ class JsCustomStrategyTest extends \PHPUnit\Framework\TestCase
         $oEventManager = \AssetsBundleTest\Bootstrap::getServiceManager()->get('EventManager');
         $oReflectedClass = new \ReflectionClass($oEventManager);
         $oReflectedProperty = $oReflectedClass->getProperty('events');
-        $oReflectedProperty->setAccessible(true);
 
         $this->jsCustomStrategy->attach($oEventManager);
         $this->assertEquals(array('renderer', 'response'), array_keys($oReflectedProperty->getValue($oEventManager)));
@@ -88,6 +88,7 @@ class JsCustomStrategyTest extends \PHPUnit\Framework\TestCase
                 ->selectRenderer($oViewEvent->setRequest($oRequest));
     }
 
+    #[\Override]
     public function tearDown(): void
     {
         //Empty cache and processed directories

@@ -2,11 +2,12 @@
 
 namespace AssetsBundle\AssetFile\AssetFileFilter;
 
+/** @extends \Laminas\Stdlib\AbstractOptions<mixed> */
 abstract class AbstractAssetFileFilter extends \Laminas\Stdlib\AbstractOptions implements
     \AssetsBundle\AssetFile\AssetFileFilter\AssetFileFilterInterface
 {
     /**
-     * @var string
+     * @var float
      */
     public const EXEC_TIME_PER_CHAR = 7E-5;
 
@@ -32,6 +33,7 @@ abstract class AbstractAssetFileFilter extends \Laminas\Stdlib\AbstractOptions i
      * @throws \RuntimeException
      * @return string
      */
+    #[\Override]
     public function filterAssetFile(\AssetsBundle\AssetFile\AssetFile $oAssetFile): string
     {
         // Try to retrieve cached filter rendering
@@ -39,7 +41,7 @@ abstract class AbstractAssetFileFilter extends \Laminas\Stdlib\AbstractOptions i
             return $sCachedFilterRendering;
         }
 
-        $iExecTime = strlen($sContent = $oAssetFile->getAssetFileContents()) * self::EXEC_TIME_PER_CHAR;
+        $sContent = $oAssetFile->getAssetFileContents();
         $iMaxExecutionTime = ini_get('max_execution_time');
         set_time_limit(0);
         try {
@@ -99,6 +101,7 @@ abstract class AbstractAssetFileFilter extends \Laminas\Stdlib\AbstractOptions i
      * @return string
      * @throws \LogicException
      */
+    #[\Override]
     public function getAssetFileFilterName(): string
     {
         if (is_string($this->assetFileFilterName) && !empty($this->assetFileFilterName)) {
@@ -111,6 +114,7 @@ abstract class AbstractAssetFileFilter extends \Laminas\Stdlib\AbstractOptions i
      * @param \AssetsBundle\Service\ServiceOptions $oOptions
      * @return \AssetsBundle\AssetFile\AssetFileFilter\AssetFileFilterInterface
      */
+    #[\Override]
     public function setOptions(
         \AssetsBundle\Service\ServiceOptions $oOptions
     ): \AssetsBundle\AssetFile\AssetFileFilter\AssetFileFilterInterface {
@@ -122,6 +126,7 @@ abstract class AbstractAssetFileFilter extends \Laminas\Stdlib\AbstractOptions i
      * @return \AssetsBundle\Service\ServiceOptions
      * @throws \LogicException
      */
+    #[\Override]
     public function getOptions(): \AssetsBundle\Service\ServiceOptions
     {
         if ($this->options instanceof \AssetsBundle\Service\ServiceOptions) {
@@ -219,6 +224,7 @@ abstract class AbstractAssetFileFilter extends \Laminas\Stdlib\AbstractOptions i
     /**
      * @return string
      */
+    #[\Override]
     public function getAssetFileFilterProcessedDirPath(): string
     {
         if (!$this->assetFileFilterProcessedDirPath || !is_dir($this->assetFileFilterProcessedDirPath)) {

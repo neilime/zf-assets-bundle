@@ -20,6 +20,7 @@ class ScssAssetFileFilter extends \AssetsBundle\AssetFile\AssetFileFilter\Abstra
      * @param string $sFilePath
      * @return string
      */
+    #[\Override]
     protected function filterContent(string $sContent, string $sFilePath): string
     {
         return $this->getEngine()->compileFile($sFilePath)->getCss();

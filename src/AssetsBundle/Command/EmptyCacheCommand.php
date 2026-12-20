@@ -16,6 +16,7 @@ final class EmptyCacheCommand extends Command
         parent::__construct();
     }
 
+    #[\Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $this->tools->setConsole($output)->emptyCache();

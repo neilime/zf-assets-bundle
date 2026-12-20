@@ -12,6 +12,7 @@ class JsCustomRendererTest extends \PHPUnit\Framework\TestCase
     /**
      * @see PHPUnit\Framework\TestCase::setUp()
      */
+    #[\Override]
     protected function setUp(): void
     {
         $this->jsCustomRenderer = new \AssetsBundle\View\Renderer\JsCustomRenderer();

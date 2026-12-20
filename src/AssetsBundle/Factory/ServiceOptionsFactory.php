@@ -12,6 +12,7 @@ class ServiceOptionsFactory implements \Laminas\ServiceManager\Factory\FactoryIn
      * @throws \UnexpectedValueException
      * @return \AssetsBundle\Service\ServiceOptions
      */
+    #[\Override]
     public function __invoke(
         \Psr\Container\ContainerInterface $oServiceLocator,
         $sRequestedName,

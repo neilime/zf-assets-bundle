@@ -12,6 +12,7 @@ class AssetFilesManagerTest extends \PHPUnit\Framework\TestCase
     /**
      * @see PHPUnit\Framework\TestCase::setUp()
      */
+    #[\Override]
     public function setUp(): void
     {
         $this->assetFilesManager = new \AssetsBundle\AssetFile\AssetFilesManager();
@@ -47,6 +48,7 @@ class AssetFilesManagerTest extends \PHPUnit\Framework\TestCase
         $filter->filterAssetFile($asset);
     }
 
+    #[\Override]
     public function tearDown(): void
     {
         \AssetsBundleTest\Bootstrap::getServiceManager()->get('AssetsBundleToolsService')->emptyCache(false);

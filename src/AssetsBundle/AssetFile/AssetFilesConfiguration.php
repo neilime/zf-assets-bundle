@@ -350,7 +350,7 @@ class AssetFilesConfiguration
 
         // Create dir if needed
         if (
-            !($bFileExists = file_exists($sConfigurationFilePath))
+            !$bFileExists
             && !is_dir($sConfigurationFileDirPath = dirname($sConfigurationFilePath))
         ) {
             \Laminas\Stdlib\ErrorHandler::start(\E_ALL);
@@ -393,12 +393,6 @@ class AssetFilesConfiguration
         if ($this->options instanceof \AssetsBundle\Service\ServiceOptions) {
             return $this->options;
         }
-        throw new \LogicException(
-            'Property "options" expects an instance of "\AssetsBundle\Service\ServiceOptions", "' . (
-                is_object($this->options)
-                ? get_class($this->options)
-                : gettype($this->options)
-            ) . '" defined'
-        );
+        throw new \LogicException('AssetsBundle service options are undefined');
     }
 }
