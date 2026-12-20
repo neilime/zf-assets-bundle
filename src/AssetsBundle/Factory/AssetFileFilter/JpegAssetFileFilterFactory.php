@@ -10,6 +10,7 @@ class JpegAssetFileFilterFactory implements \Laminas\ServiceManager\Factory\Fact
      * @param array $aOptions
      * @return \AssetsBundle\AssetFile\AssetFileFilter\ImageAssetFileFilter\JpegAssetFileFilter
      */
+    #[\Override]
     public function __invoke(
         \Psr\Container\ContainerInterface $oServiceLocator,
         $sRequestedName,

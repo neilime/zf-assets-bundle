@@ -10,6 +10,7 @@ class GifAssetFileFilterFactory implements \Laminas\ServiceManager\Factory\Facto
      * @param array $aOptions
      * @return \AssetsBundle\AssetFile\AssetFileFilter\ImageAssetFileFilter\GifAssetFileFilter
      */
+    #[\Override]
     public function __invoke(
         \Psr\Container\ContainerInterface $oServiceLocator,
         $sRequestedName,

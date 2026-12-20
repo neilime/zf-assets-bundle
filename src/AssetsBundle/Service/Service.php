@@ -41,6 +41,7 @@ class Service implements \Laminas\EventManager\ListenerAggregateInterface
      * @param \Laminas\EventManager\EventManagerInterface $oEventManager
      * @return \AssetsBundle\Service\Service
      */
+    #[\Override]
     public function attach(
         \Laminas\EventManager\EventManagerInterface $oEventManager,
         $iPriority = 1
@@ -61,6 +62,7 @@ class Service implements \Laminas\EventManager\ListenerAggregateInterface
      * @param \Laminas\EventManager\EventManagerInterface $oEventManager
      * @return \AssetsBundle\Service\Service
      */
+    #[\Override]
     public function detach(\Laminas\EventManager\EventManagerInterface $oEventManager): \AssetsBundle\Service\Service
     {
         foreach ($this->listeners as $iIndex => $oCallback) {

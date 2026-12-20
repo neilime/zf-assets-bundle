@@ -10,9 +10,10 @@ class GifAssetFileFilter extends AbstractImageAssetFileFilter
     protected $assetFileFilterName = 'Gif';
 
     /**
-     * @param \AssetsBundle\AssetFile\AssetFile $oAssetFile
+     * @param string $sContent
      * @return bool
      */
+    #[\Override]
     protected function assetFileShouldBeOptimize(string $sContent): bool
     {
         // Check if image is not an animated Gif
@@ -25,6 +26,7 @@ class GifAssetFileFilter extends AbstractImageAssetFileFilter
      * @return string
      * @throws \InvalidArgumentException
      */
+    #[\Override]
     public function optimizeImage(\GdImage $rImage): string
     {
         ob_start();

@@ -10,6 +10,7 @@ class PngAssetFileFilterFactory implements \Laminas\ServiceManager\Factory\Facto
      * @param array $aOptions
      * @return \AssetsBundle\AssetFile\AssetFileFilter\ImageAssetFileFilter\PngAssetFileFilter
      */
+    #[\Override]
     public function __invoke(
         \Psr\Container\ContainerInterface $oServiceLocator,
         $sRequestedName,

@@ -9,6 +9,7 @@ class JsCustomStrategyFactory implements \Laminas\ServiceManager\Factory\Factory
      * @param \Psr\Container\ContainerInterface $oServiceLocator
      * @return \AssetsBundle\View\Strategy\JsCustomStrategy
      */
+    #[\Override]
     public function __invoke(
         \Psr\Container\ContainerInterface $oServiceLocator,
         $sRequestedName,

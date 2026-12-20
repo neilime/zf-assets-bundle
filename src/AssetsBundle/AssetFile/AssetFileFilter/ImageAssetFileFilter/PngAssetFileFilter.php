@@ -23,12 +23,10 @@ class PngAssetFileFilter extends AbstractImageAssetFileFilter
     public function setImageQuality(
         int $iImageQuality
     ): \AssetsBundle\AssetFile\AssetFileFilter\ImageAssetFileFilter\PngAssetFileFilter {
-        if (!is_int($iImageQuality) || $iImageQuality < 0 || $iImageQuality > 9) {
+        if ($iImageQuality < 0 || $iImageQuality > 9) {
             throw new \InvalidArgumentException(sprintf(
                 '$iImageQuality expects int from 0 to 9 "%s" given',
-                is_scalar($iImageQuality)
-                    ? $iImageQuality
-                    : (is_object($iImageQuality) ? get_class($iImageQuality) : gettype($iImageQuality))
+                $iImageQuality
             ));
         }
         $this->imageQuality = (int) $iImageQuality;
@@ -48,6 +46,7 @@ class PngAssetFileFilter extends AbstractImageAssetFileFilter
      * @return string
      * @throws \InvalidArgumentException
      */
+    #[\Override]
     public function optimizeImage(\GdImage $rImage): string
     {
         ob_start();

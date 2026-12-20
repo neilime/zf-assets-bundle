@@ -14,6 +14,7 @@ class ServiceOptionsTest extends \PHPUnit\Framework\TestCase
     /**
      * @see PHPUnit\Framework\TestCase::setUp()
      */
+    #[\Override]
     protected function setUp(): void
     {
         $this->requestTimeFloat = $_SERVER['REQUEST_TIME_FLOAT'];
@@ -46,7 +47,6 @@ class ServiceOptionsTest extends \PHPUnit\Framework\TestCase
         // Override lastModifiedTime
         $oReflectionClass = new \ReflectionClass('\AssetsBundle\Service\ServiceOptions');
         $oLastModifiedTimeProp = $oReflectionClass->getProperty('lastModifiedTime');
-        $oLastModifiedTimeProp->setAccessible(true);
         $oLastModifiedTimeProp->setValue($this->serviceOptions, array());
         $this->serviceOptions->getLastModifiedTime();
     }
@@ -81,7 +81,6 @@ class ServiceOptionsTest extends \PHPUnit\Framework\TestCase
         //Override baseUrl
         $oReflectionClass = new \ReflectionClass('\AssetsBundle\Service\ServiceOptions');
         $oBaseUrlProp = $oReflectionClass->getProperty('baseUrl');
-        $oBaseUrlProp->setAccessible(true);
         $oBaseUrlProp->setValue($this->serviceOptions, array());
         $this->serviceOptions->getBaseUrl();
     }
@@ -134,7 +133,6 @@ class ServiceOptionsTest extends \PHPUnit\Framework\TestCase
         // Override assets
         $oReflectionClass = new \ReflectionClass('\AssetsBundle\Service\ServiceOptions');
         $oAssetsProp = $oReflectionClass->getProperty('assets');
-        $oAssetsProp->setAccessible(true);
         $oAssetsProp->setValue($this->serviceOptions, null);
         $this->serviceOptions->getAssets();
     }
@@ -151,7 +149,6 @@ class ServiceOptionsTest extends \PHPUnit\Framework\TestCase
         // Override moduleName
         $oReflectionClass = new \ReflectionClass('\AssetsBundle\Service\ServiceOptions');
         $oModuleNameProp = $oReflectionClass->getProperty('moduleName');
-        $oModuleNameProp->setAccessible(true);
         $oModuleNameProp->setValue($this->serviceOptions, null);
         $this->serviceOptions->getModuleName();
     }
@@ -162,7 +159,6 @@ class ServiceOptionsTest extends \PHPUnit\Framework\TestCase
         // Override controllerName
         $oReflectionClass = new \ReflectionClass('\AssetsBundle\Service\ServiceOptions');
         $oControllerNameProp = $oReflectionClass->getProperty('controllerName');
-        $oControllerNameProp->setAccessible(true);
         $oControllerNameProp->setValue($this->serviceOptions, null);
         $this->serviceOptions->getControllerName();
     }
@@ -173,11 +169,11 @@ class ServiceOptionsTest extends \PHPUnit\Framework\TestCase
         // Override actionName
         $oReflectionClass = new \ReflectionClass('\AssetsBundle\Service\ServiceOptions');
         $oActionNameProp = $oReflectionClass->getProperty('actionName');
-        $oActionNameProp->setAccessible(true);
         $oActionNameProp->setValue($this->serviceOptions, null);
         $this->serviceOptions->getActionName();
     }
 
+    #[\Override]
     public function tearDown(): void
     {
         $_SERVER['REQUEST_TIME_FLOAT'] = $this->requestTimeFloat;

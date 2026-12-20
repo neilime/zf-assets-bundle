@@ -23,12 +23,10 @@ class JpegAssetFileFilter extends AbstractImageAssetFileFilter
     public function setImageQuality(
         int $iImageQuality
     ): \AssetsBundle\AssetFile\AssetFileFilter\ImageAssetFileFilter\JpegAssetFileFilter {
-        if (!is_int($iImageQuality) || $iImageQuality < 0 || $iImageQuality > 100) {
+        if ($iImageQuality < 0 || $iImageQuality > 100) {
             throw new \InvalidArgumentException(sprintf(
                 '$iImageQuality expects int from 0 to 100 "%s" given',
-                is_scalar($iImageQuality)
-                    ? $iImageQuality
-                    : (is_object($iImageQuality) ? get_class($iImageQuality) : gettype($iImageQuality))
+                $iImageQuality
             ));
         }
         $this->imageQuality = (int) $iImageQuality;
@@ -48,6 +46,7 @@ class JpegAssetFileFilter extends AbstractImageAssetFileFilter
      * @return string
      * @throws \InvalidArgumentException
      */
+    #[\Override]
     public function optimizeImage(\GdImage $rImage): string
     {
         ob_start();

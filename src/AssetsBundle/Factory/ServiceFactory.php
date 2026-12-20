@@ -15,6 +15,7 @@ class ServiceFactory implements \Laminas\ServiceManager\Factory\FactoryInterface
      * @throws \UnexpectedValueException
      * @return \AssetsBundle\Service\Service
      */
+    #[\Override]
     public function __invoke(
         \Psr\Container\ContainerInterface $oServiceLocator,
         $sRequestedName,
@@ -88,7 +89,9 @@ class ServiceFactory implements \Laminas\ServiceManager\Factory\FactoryInterface
         } elseif (class_exists($name)) {
             $filter = new $name($definition);
         } else {
-            throw new \InvalidArgumentException('Filter "' . $name . '" is not an available service or an existing class');
+            throw new \InvalidArgumentException(
+                'Filter "' . $name . '" is not an available service or an existing class'
+            );
         }
 
         if (!$filter instanceof AssetFileFilterInterface) {

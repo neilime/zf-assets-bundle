@@ -19,6 +19,7 @@ class CssAssetFileFilter extends \AssetsBundle\AssetFile\AssetFileFilter\Abstrac
      * @param string $sFilePath
      * @return string
      */
+    #[\Override]
     protected function filterContent(string $sContent, string $sFilePath): string
     {
         return $this->getEngine()->run($sContent);

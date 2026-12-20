@@ -11,6 +11,7 @@ class ToolsServiceFactory implements \Laminas\ServiceManager\Factory\FactoryInte
      * @param array $aOptions
      * @return \AssetsBundle\Service\ToolsService
      */
+    #[\Override]
     public function __invoke(
         \Psr\Container\ContainerInterface $oServiceLocator,
         $sRequestedName,

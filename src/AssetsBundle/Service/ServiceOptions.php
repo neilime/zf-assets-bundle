@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace AssetsBundle\Service;
 
+/** @extends \Laminas\Stdlib\AbstractOptions<mixed> */
 class ServiceOptions extends \Laminas\Stdlib\AbstractOptions
 {
     public const NO_MODULE = 'no_module';
@@ -18,13 +19,13 @@ class ServiceOptions extends \Laminas\Stdlib\AbstractOptions
 
     /**
      * Arbitrary last modified time in production
-     * @var scalable|null
+     * @var scalar|null
      */
     protected $lastModifiedTime;
 
     /**
      * Cache directory absolute path
-     * @var string
+     * @var string|null
      */
     protected $cachePath;
 
@@ -72,13 +73,13 @@ class ServiceOptions extends \Laminas\Stdlib\AbstractOptions
 
     /**
      * Permissions for created files
-     * @var integer
+     * @var int|null
      */
     protected $filesPermissions;
 
     /**
      * Permissions for created directories
-     * @var integer
+     * @var int|null
      */
     protected $directoriesPermissions;
 
@@ -176,7 +177,7 @@ class ServiceOptions extends \Laminas\Stdlib\AbstractOptions
             return $this;
         }
         throw new \InvalidArgumentException(
-            '"Last modified time" option expects a scalable value, "' . gettype($sLastModifiedTime) . '" given'
+            '"Last modified time" option expects a scalar value, "' . gettype($sLastModifiedTime) . '" given'
         );
     }
 
@@ -227,13 +228,7 @@ class ServiceOptions extends \Laminas\Stdlib\AbstractOptions
         if (is_string($this->cachePath)) {
             return $this->cachePath;
         }
-        throw new \LogicException(
-            'Property "cachePath" expects a string, "' . (
-                is_object($this->cachePath)
-                ? get_class($this->cachePath)
-                : gettype($this->cachePath)
-            ) . '" defined'
-        );
+        throw new \LogicException('Property "cachePath" is undefined');
     }
 
     /**
@@ -465,33 +460,13 @@ class ServiceOptions extends \Laminas\Stdlib\AbstractOptions
         if (is_integer($this->filesPermissions)) {
             return $this->filesPermissions;
         }
-        throw new \LogicException(
-            'Property "filesPermissions" expects an integer, "'
-                . (
-                    is_object($this->filesPermissions)
-                        ? get_class($this->filesPermissions)
-                        : gettype($this->filesPermissions)
-                )
-                . '" defined'
-        );
+        throw new \LogicException('Property "filesPermissions" is undefined');
     }
 
-    /**
-     * @param int $iFilesPermissions
-     * @return \AssetsBundle\Service\ServiceOptions
-     * @throws \InvalidArgumentException
-     */
     public function setFilesPermissions(int $iFilesPermissions): \AssetsBundle\Service\ServiceOptions
     {
-        if (is_integer($iFilesPermissions)) {
-            $this->filesPermissions = $iFilesPermissions;
-            return $this;
-        }
-        throw new \InvalidArgumentException(
-            'Argument "$iFilesPermissions" expects an integer, "'
-                . (is_object($iFilesPermissions) ? get_class($iFilesPermissions) : gettype($iFilesPermissions))
-                . '" given'
-        );
+        $this->filesPermissions = $iFilesPermissions;
+        return $this;
     }
 
     /**
@@ -503,37 +478,13 @@ class ServiceOptions extends \Laminas\Stdlib\AbstractOptions
         if (is_integer($this->directoriesPermissions)) {
             return $this->directoriesPermissions;
         }
-        throw new \LogicException(
-            'Property "directoriesPermissions" expects an integer, "'
-                . (
-                    is_object($this->directoriesPermissions)
-                        ? get_class($this->directoriesPermissions)
-                        : gettype($this->directoriesPermissions)
-                )
-                . '" defined'
-        );
+        throw new \LogicException('Property "directoriesPermissions" is undefined');
     }
 
-    /**
-     * @param int $iDirectoriesPermissions
-     * @return \AssetsBundle\Service\ServiceOptions
-     * @throws \InvalidArgumentException
-     */
     public function setDirectoriesPermissions(int $iDirectoriesPermissions): \AssetsBundle\Service\ServiceOptions
     {
-        if (is_integer($iDirectoriesPermissions)) {
-            $this->directoriesPermissions = $iDirectoriesPermissions;
-            return $this;
-        }
-        throw new \InvalidArgumentException(
-            'Argument "$iDirectoriesPermissions" expects an integer, "'
-                . (
-                    is_object($iDirectoriesPermissions)
-                        ? get_class($iDirectoriesPermissions)
-                        : gettype($iDirectoriesPermissions)
-                )
-                . '" given'
-        );
+        $this->directoriesPermissions = $iDirectoriesPermissions;
+        return $this;
     }
 
     /**
@@ -762,13 +713,6 @@ class ServiceOptions extends \Laminas\Stdlib\AbstractOptions
      */
     public function getRealPath(string $sPathToResolve, ?\AssetsBundle\AssetFile\AssetFile $oAssetFile = null): ?string
     {
-        if (!is_string($sPathToResolve)) {
-            throw new \InvalidArgumentException(
-                'Argument "$sPathToResolve" expects a string, "'
-                    . (is_object($sPathToResolve) ? get_class($sPathToResolve) : gettype($sPathToResolve))
-                    . '" given'
-            );
-        }
         if (!$sPathToResolve) {
             throw new \InvalidArgumentException('Argument "$sPathToResolve" is empty');
         }
@@ -828,14 +772,6 @@ class ServiceOptions extends \Laminas\Stdlib\AbstractOptions
      */
     protected function safeFileExists(string $sFilePath): bool
     {
-        if (!is_string($sFilePath)) {
-            throw new \InvalidArgumentException(
-                'Argument "$sFilePath" expects a string, "'
-                    . (is_object($sFilePath) ? get_class($sFilePath) : gettype($sFilePath))
-                    . '" given'
-            );
-        }
-
         // Retrieve "open_basedir" restriction
         if ($this->openBaseDirPaths === null) {
             if ($sOpenBaseDir = ini_get('open_basedir')) {

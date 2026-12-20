@@ -15,7 +15,7 @@ class JsCustomStrategy implements \Laminas\EventManager\ListenerAggregateInterfa
     protected $router;
 
     /**
-     * @var \Laminas\Stdlib\CallbackHandler[]
+     * @var callable[]
      */
     protected $listeners = array();
 
@@ -67,6 +67,7 @@ class JsCustomStrategy implements \Laminas\EventManager\ListenerAggregateInterfa
      * @param int $iPriority
      * @return void
      */
+    #[\Override]
     public function attach(\Laminas\EventManager\EventManagerInterface $oEvents, $iPriority = 1)
     {
         $this->listeners[] = $oEvents->attach(
@@ -86,6 +87,7 @@ class JsCustomStrategy implements \Laminas\EventManager\ListenerAggregateInterfa
      * @param \Laminas\EventManager\EventManagerInterface $oEvents
      * @return void
      */
+    #[\Override]
     public function detach(\Laminas\EventManager\EventManagerInterface $oEvents)
     {
         foreach ($this->listeners as $iIndex => $oListener) {
@@ -118,7 +120,7 @@ class JsCustomStrategy implements \Laminas\EventManager\ListenerAggregateInterfa
                     'Event model expects an instance of "Laminas\View\Model\ViewModel", "%s" given',
                     is_object($oViewModel) ? get_class($oViewModel) : gettype($oViewModel)
                 ));
-            } elseif (($oException = $oViewModel->getVariable('exception')) instanceof \Exception) {
+            } elseif ($oViewModel->getVariable('exception') instanceof \Exception) {
                 return;
             }
 

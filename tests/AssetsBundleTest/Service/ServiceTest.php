@@ -12,6 +12,7 @@ class ServiceTest extends \PHPUnit\Framework\TestCase
     /**
      * @see PHPUnit\Framework\TestCase::setUp()
      */
+    #[\Override]
     protected function setUp(): void
     {
         // Empty cache and processed directories
@@ -78,6 +79,7 @@ class ServiceTest extends \PHPUnit\Framework\TestCase
         $this->assertEquals('index', $this->service->getOptions()->getActionName());
     }
 
+    #[\Override]
     public function tearDown(): void
     {
         // Empty cache and processed directories

@@ -40,6 +40,7 @@ class JsCustomControllerTest extends \Laminas\Test\PHPUnit\Controller\AbstractHt
     /**
      * @see PHPUnit\Framework\TestCase::setUp()
      */
+    #[\Override]
     public function setUp(): void
     {
         $this->setApplicationConfig(\AssetsBundleTest\Bootstrap::getConfig());
@@ -64,7 +65,7 @@ class JsCustomControllerTest extends \Laminas\Test\PHPUnit\Controller\AbstractHt
     public function testTestActionInProduction()
     {
         $this->dispatch('/test');
-        $this->assertResponseStatusCode(200, $this->getResponse()->getContent());
+        $this->assertResponseStatusCode(200);
         $this->assertControllerName('AssetsBundleTest\Controller\Test');
         $this->assertControllerClass('TestController');
         $this->assertMatchedRouteName('test');
@@ -90,7 +91,7 @@ class JsCustomControllerTest extends \Laminas\Test\PHPUnit\Controller\AbstractHt
         $this->assertFalse($oAssetsBundleService->getOptions()->isProduction());
 
         $this->dispatch('/test');
-        $this->assertResponseStatusCode(200, $this->getResponse()->getContent());
+        $this->assertResponseStatusCode(200);
         $this->assertControllerName('AssetsBundleTest\Controller\Test');
         $this->assertControllerClass('TestController');
         $this->assertMatchedRouteName('test');
@@ -165,6 +166,7 @@ class JsCustomControllerTest extends \Laminas\Test\PHPUnit\Controller\AbstractHt
 
 
 
+    #[\Override]
     public function tearDown(): void
     {
         // Empty cache and processed directories

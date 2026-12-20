@@ -23,6 +23,7 @@ class ServiceFactoryTest extends \PHPUnit\Framework\TestCase
     /**
      * @see PHPUnit\Framework\TestCase::setUp()
      */
+    #[\Override]
     public function setUp(): void
     {
         $this->requestTimeFloat = $_SERVER['REQUEST_TIME_FLOAT'];
@@ -125,6 +126,7 @@ class ServiceFactoryTest extends \PHPUnit\Framework\TestCase
         );
     }
 
+    #[\Override]
     public function tearDown(): void
     {
         $_SERVER['REQUEST_TIME_FLOAT'] = $this->requestTimeFloat;

@@ -10,6 +10,7 @@ class JsMinAssetFileFilterFactory implements \Laminas\ServiceManager\Factory\Fac
      * @param array $aOptions
      * @return \AssetsBundle\AssetFile\AssetFileFilter\JsAssetFileFilter\JsMinAssetFileFilter
      */
+    #[\Override]
     public function __invoke(
         \Psr\Container\ContainerInterface $oServiceLocator,
         $sRequestedName,

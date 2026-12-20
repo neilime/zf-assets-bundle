@@ -9,6 +9,7 @@ abstract class AbstractImageAssetFileFilter extends \AssetsBundle\AssetFile\Asse
      * @param string $sFilePath
      * @return string
      */
+    #[\Override]
     protected function filterContent(string $sContent, string $sFilePath): string
     {
         // If asset file should not be optimized, return raw content

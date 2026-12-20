@@ -10,6 +10,7 @@ class JsMinAssetFileFilter extends \AssetsBundle\AssetFile\AssetFileFilter\JsAss
      * @return string
      * @throws \LogicException
      */
+    #[\Override]
     protected function filterContent(string $sContent, string $sFilePath): string
     {
         if (!class_exists('JSMin')) {

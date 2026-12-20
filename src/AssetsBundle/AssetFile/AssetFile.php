@@ -2,6 +2,7 @@
 
 namespace AssetsBundle\AssetFile;
 
+/** @extends \Laminas\Stdlib\AbstractOptions<mixed> */
 class AssetFile extends \Laminas\Stdlib\AbstractOptions
 {
     public const ASSET_CSS = 'css';

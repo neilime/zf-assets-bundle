@@ -16,6 +16,7 @@ class ModuleTest extends \PHPUnit\Framework\TestCase
      */
     protected $event;
 
+    #[\Override]
     public function setUp(): void
     {
         $this->requestTimeFloat = $_SERVER['REQUEST_TIME_FLOAT'];
@@ -42,6 +43,7 @@ class ModuleTest extends \PHPUnit\Framework\TestCase
         $this->assertTrue(is_array($this->module->getConfig()));
     }
 
+    #[\Override]
     public function tearDown(): void
     {
         $_SERVER['REQUEST_TIME_FLOAT'] = $this->requestTimeFloat;
