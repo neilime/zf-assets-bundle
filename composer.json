@@ -71,13 +71,11 @@
     },
     "scripts": {
         "test": "phpunit --configuration tests/phpunit.xml",
-        "test:ci": "@test --log-junit build/junit.xml --coverage-cobertura build/cobertura.xml",
         "lint": [
             "@composer validate --strict",
             "find src config tests/AssetsBundleTest -name '*.php' -print0 | xargs -0 -n1 php -l",
             "@php -l Module.php"
-        ],
-        "lint:ci": "@lint"
+        ]
     },
     "config": {
         "sort-packages": true
