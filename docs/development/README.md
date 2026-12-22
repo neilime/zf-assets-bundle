@@ -1,5 +1,31 @@
 # Development
 
+## Setup
+
+Use Docker and Make, or reopen the repository in a Dev Container. The Dev
+Container runs `make setup` automatically. On the host, start with the same
+command. It builds the PHP image and resolves the local Composer dependencies.
+
+```sh
+make setup
+make lint
+make test
+```
+
+`make ci` runs lint and tests together after setup. Run `make help` to list
+project commands and `make shell` to open a terminal in the PHP image.
+Pass PHPUnit arguments with `make test ARGS='--coverage-text'`.
+
+The default image uses the newest stable PHP version allowed by
+`composer.json`. The resolver comes from the same commit as the PHP CI workflow
+in `.github/workflows/__checks.yml`. Rerun setup to pick up a new patch.
+
+The image includes GD with JPEG support, Intl, ZIP and PCOV. To use a specific
+compatible PHP patch, pass the same `PHP_VERSION` to setup and subsequent
+commands.
+
+## Using PHP on the host
+
 Use PHP 8.4 with GD and JPEG support. The Composer platform setting targets
 PHP 8.4.0 so dependency resolution also works in the newer Super-Linter
 runtime. Check the real PHP version and installed extensions locally.
@@ -39,8 +65,9 @@ module exposes both CLI commands and can autoload its factories.
 The shared workflow publishes one report even when checks fail. The final CI
 check requires both the checks and report publication to succeed.
 
-Dependabot maintains Composer dependencies and GitHub Actions. Pull request
-titles use Conventional Commits.
+Dependabot updates Composer dependencies, GitHub Actions and Dev Container
+features. Renovate tracks the Dockerfile, including Debian packages and PCOV.
+Pull request titles use Conventional Commits.
 
 ## Releases
 
