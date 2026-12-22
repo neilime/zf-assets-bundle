@@ -1,0 +1,29 @@
+{
+    "name": "neilime/zf-assets-bundle",
+    "image": "mcr.microsoft.com/devcontainers/base:debian",
+    "features": {
+        "ghcr.io/devcontainers/features/common-utils:2": {
+            "configureZshAsDefaultShell": true
+        },
+        "ghcr.io/devcontainers/features/docker-in-docker:4": {
+            "moby": false
+        },
+        "ghcr.io/devcontainers/features/github-cli:1": {}
+    },
+    "remoteUser": "vscode",
+    "init": true,
+    "postCreateCommand": "make setup",
+    "waitFor": "postCreateCommand",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "eamodio.gitlens",
+                "github.vscode-github-actions",
+                "github.copilot",
+                "github.copilot-chat",
+                "ms-vscode.makefile-tools",
+                "bmewburn.vscode-intelephense-client"
+            ]
+        }
+    }
+}

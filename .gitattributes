@@ -4,3 +4,7 @@
 /.gitattributes export-ignore
 /.commitlintrc.json export-ignore
 /biome.json export-ignore
+/.devcontainer export-ignore
+/.dockerignore export-ignore
+/Dockerfile export-ignore
+/Makefile export-ignore

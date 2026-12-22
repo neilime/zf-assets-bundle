@@ -25,3 +25,11 @@ updates:
     groups:
       github-actions:
         patterns: ["*"]
+  - package-ecosystem: devcontainers
+    cooldown:
+      default-days: 7
+    directory: "/"
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
